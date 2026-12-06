@@ -4,7 +4,7 @@ import { useApp } from '@/context/AppContext';
 import { WhatsAppIcon, LinkedInIcon } from '@/components/icons/BrandIcons';
 import { WHATSAPP_URL } from '@/data/links';
 
-const PROFILE_PHOTO = '/images/sumaia-cutout.png';
+const PROFILE_PHOTO = '/images/sumaia-cutout.webp';
 const MY_LINKEDIN = ['https:/', 'www.linkedin.com', 'in', 'sumaiaalhasbi', ''].join('/');
 
 const TYPING_WORDS_AR = [
