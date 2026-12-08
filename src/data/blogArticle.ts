@@ -8,20 +8,8 @@ export const BLOG_ARTICLE_DESCRIPTION =
 
 export const BLOG_ARTICLE_PUBLISHED_AT = '2026-12-08';
 export const BLOG_ARTICLE_DISPLAY_DATE = '8 ديسمبر 2026';
-export const BLOG_ARTICLE_KEYWORDS = [
-  'كتابة محتوى تسويقي في السعودية',
-  'كتابة محتوى لمتجر إلكتروني',
-  'كتابة وصف منتجات سلة',
-  'كتابة وصف منتجات زد',
-  'إدارة حسابات التواصل الاجتماعي',
-  'كتابة محتوى إعلاني باللهجة السعودية',
-  'سكربت إعلان تيك توك وسناب',
-  'تحسين SEO للمتاجر',
-] as const;
 
 export const BLOG_ARTICLE_IMAGE = '/images/blog-content-marketing.jpg';
-export const BLOG_ARTICLE_IMAGE_SOURCE =
-  'https://www.pexels.com/photo/person-writing-on-notebook-while-using-a-laptop-5387268/';
 
 export const BLOG_ARTICLE_SECTIONS = [
   { id: 'executive-summary', label: 'الملخص التنفيذي' },

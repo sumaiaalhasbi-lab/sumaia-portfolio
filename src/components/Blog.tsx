@@ -10,7 +10,11 @@ export default function Blog() {
 
   return (
     <section id="blog" className="mx-auto max-w-5xl px-5 py-14 sm:py-16">
-      <h2 className="sr-only">{t('الدراسة والمقالات', 'Articles & studies')}</h2>
+      <div className="mb-8 text-center">
+        <h2 className="text-xl font-extrabold text-ink-light dark:text-ink-dark sm:text-2xl">
+          {t('دراسات وأدلة المحتوى والتسويق', 'Content & Marketing Guides')}
+        </h2>
+      </div>
       <article className="overflow-hidden rounded-3xl border border-accent/20 bg-card-light shadow-xl transition hover:-translate-y-1 hover:shadow-2xl dark:bg-card-dark">
         <a
           href={BLOG_ARTICLE_PATH}

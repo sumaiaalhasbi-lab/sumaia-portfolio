@@ -40,7 +40,6 @@ try {
   const {
     BLOG_ARTICLE_DESCRIPTION: articleDescription,
     BLOG_ARTICLE_IMAGE,
-    BLOG_ARTICLE_KEYWORDS,
     BLOG_ARTICLE_META_TITLE: articleMetaTitle,
     BLOG_ARTICLE_PATH: articlePath,
     BLOG_ARTICLE_PUBLISHED_AT: publishedAt,
@@ -48,7 +47,6 @@ try {
   } = articleData;
   const articleUrl = `${siteOrigin}${articlePath}`;
   const articleImage = `${siteOrigin}${BLOG_ARTICLE_IMAGE}`;
-  const articleKeywords = BLOG_ARTICLE_KEYWORDS.join(', ');
 
   const { default: App } = await vite.ssrLoadModule('/src/App.tsx');
   const { default: BlogArticle } = await vite.ssrLoadModule('/src/components/BlogArticle.tsx');
@@ -66,7 +64,6 @@ try {
   let articleDocument = template.replace(emptyRoot, `<div id="root">${articleHtml}</div>`);
   articleDocument = articleDocument.replace(/<title>[^<]*<\/title>/i, `<title>${escapeAttribute(articleMetaTitle)}</title>`);
   articleDocument = setMeta(articleDocument, 'description', articleDescription);
-  articleDocument = setMeta(articleDocument, 'keywords', articleKeywords);
   articleDocument = setMeta(articleDocument, 'author', 'سمية الحاصبي — Sumaia Al-Hasbi');
   articleDocument = setMeta(articleDocument, 'robots', 'index, follow, max-image-preview:large');
   articleDocument = setMeta(articleDocument, 'theme-color', '#0A101E');

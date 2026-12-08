@@ -1,7 +1,6 @@
 import {
   BLOG_ARTICLE_DISPLAY_DATE,
   BLOG_ARTICLE_IMAGE,
-  BLOG_ARTICLE_IMAGE_SOURCE,
   BLOG_ARTICLE_PUBLISHED_AT,
   BLOG_ARTICLE_SECTIONS,
   BLOG_ARTICLE_TITLE,
@@ -40,13 +39,6 @@ export default function BlogArticle() {
               width="1800"
               height="1200"
             />
-            <figcaption className="px-4 py-2 text-xs text-ink-light/55 dark:text-ink-dark/55">
-              صورة توضيحية من{' '}
-              <a href={BLOG_ARTICLE_IMAGE_SOURCE} target="_blank" rel="noreferrer" className={linkClass}>
-                Kaboompics عبر Pexels
-              </a>
-              .
-            </figcaption>
           </figure>
         </div>
 
@@ -102,13 +94,6 @@ export default function BlogArticle() {
               <p className="mt-3">
                 العبارات المستخدمة في النص صيغ مرشحة مرتبطة بلغة الخدمات والأسئلة الشائعة، وليست تقريرًا عن حجم بحث أو ترتيب كلمات. تقدير الطلب الفعلي يحتاج بيانات من أدوات مثل Google Search Console أو Keyword Planner. وتوصي Google بأن يكون المحتوى مفيدًا للقارئ، لا مكتوبًا لمجرد التأثير في ترتيب النتائج، ولا تفرض طولًا معينًا للمقال.
               </p>
-              <p className="mt-3">
-                للمزيد، راجع{' '}
-                <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" target="_blank" rel="noreferrer" className={linkClass}>
-                  إرشادات المحتوى المفيد من Google
-                </a>
-                .
-              </p>
             </section>
 
             <section id="marketing-content" className="scroll-mt-8">
@@ -127,7 +112,7 @@ export default function BlogArticle() {
             <section id="store-product-copy" className="scroll-mt-8">
               <h2 className="mb-3 font-bold text-ink-light dark:text-ink-dark">05 — وصف منتجات سلة وزد</h2>
               <p>
-                وصف المنتج الجيد يقدّم المعلومات التي يحتاجها العميل لاتخاذ قرار: نوع المنتج، استخدامه، خصائصه المؤكدة، المقاس أو المادة عند انطباقها، وما يميّزه عن الخيارات المشابهة. لا تُضاف مزايا أو نتائج غير موجودة في بيانات المتجر. وتوصي سلة بوصف واضح يبيّن قيمة المنتج وفوائده، كما تتيح الاستعانة بمزودي خدمات لإكمال الأوصاف.
+                وصف المنتج الجيد يقدّم المعلومات التي يحتاجها العميل لاتخاذ قرار: نوع المنتج، استخدامه، خصائصه المؤكدة، المقاس أو المادة عند انطباقها، وما يميّزه عن الخيارات المشابهة. لا تُضاف مزايا أو نتائج غير موجودة في بيانات المتجر. وتعرض صفحة إضافة المنتج في سلة حقول البيانات الأساسية وتفاصيل المنتج التي تُبنى عليها صياغة وصف دقيق.
               </p>
               <p className="mt-3">
                 في زد، يمكن فصل الوصف المختصر عن الوصف التفصيلي. يتيح الوصف المختصر ما يصل إلى 250 حرفًا لكل لغة، بينما يدعم الوصف التفصيلي معلومات وتنسيقات أوسع. وتضم صفحة المنتج أيضًا حقولًا مستقلة لعنوان الصفحة ووصفها لمحركات البحث. لذلك تتطلب كتابة وصف منتجات سلة وزد مراجعة الحقول الفعلية في المنصة، لا لصق النص نفسه في كل مكان.
@@ -136,15 +121,11 @@ export default function BlogArticle() {
                 توصي Google بعناوين وصفية موجزة وأوصاف صفحات فريدة. وقد يُنشأ مقتطف البحث من محتوى الصفحة نفسها بدل الوصف التعريفي، كما قد يختلف طوله بحسب الجهاز. لهذا ينبغي أن يصف عنوان المنتج محتواه بدقة، وأن يقدّم الوصف سببًا مفيدًا لزيارة الصفحة من دون تكرار مصطنع لعبارة البحث.
               </p>
               <p className="mt-3">
-                اقرأ إرشادات{' '}
-                <a href="https://help.salla.sa/article/%D8%AE%D8%B7%D9%88%D8%A7%D8%AA-%D8%AA%D8%AC%D9%87%D9%8A%D8%B2-%D8%A7%D9%84%D9%85%D8%AA%D8%AC%D8%B1-%D8%A5%D8%B6%D8%A7%D9%81%D8%A9-%D9%88%D8%B5%D9%81-%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA/fcugzznsrtocgp23w2lnvtk0" target="_blank" rel="noreferrer" className={linkClass}>
-                  سلة لكتابة وصف المنتجات
-                </a>
-                {' '}و
-                <a href="https://help.zid.sa/ar/products/product-details" target="_blank" rel="noreferrer" className={linkClass}>
-                  شرح حقول المنتج في زد
-                </a>
-                {' '}للتعرّف على الحقول المتاحة.
+                يمكنك استكشاف{' '}
+                <a href="/#services" className={linkClass}>خدمات كتابة محتوى المتاجر</a>
+                {' '}والاطلاع على{' '}
+                <a href="/#portfolio" className={linkClass}>نماذج الأعمال</a>
+                {' '}المعروضة في الموقع.
               </p>
             </section>
 
@@ -160,15 +141,7 @@ export default function BlogArticle() {
                 يجب كذلك توضيح الفرق بين كتابة سكربت UGC وبين تصوير الفيديو أو إنتاجه. وينطبق الأمر نفسه على كتابة سكربت فيديو بالذكاء الاصطناعي: يتحدد نطاق الخدمة بحسب ما إذا كان التسليم نصًا فقط أو يشمل تنفيذ الفيديو. هذا الوضوح يساعد صاحب المتجر على مقارنة العروض ومعرفة ما سيستلمه.
               </p>
               <p className="mt-3">
-                أما تحسين SEO لمتجر إلكتروني، فيبدأ من صفحات قابلة للزحف وعناوين وأوصاف واضحة ومعلومات منتج دقيقة. وتوضح Google أن أفضل ممارسات SEO والمحتوى المفيد تظل مناسبة للظهور في تجارب البحث المدعومة بالذكاء الاصطناعي، لكن لا توجد صياغة تضمن إدراج الموقع في إجابة أو نتيجة بعينها. يمكن مراجعة{' '}
-                <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=ar" target="_blank" rel="noreferrer" className={linkClass}>
-                  دليل Google للميزات المعتمدة على الذكاء الاصطناعي
-                </a>
-                {' '}و
-                <a href="https://developers.google.com/search/docs/specialty/ecommerce?hl=ar" target="_blank" rel="noreferrer" className={linkClass}>
-                  أفضل ممارسات التجارة الإلكترونية في بحث Google
-                </a>
-                .
+                أما تحسين SEO لمتجر إلكتروني، فيبدأ من صفحات قابلة للزحف وعناوين وأوصاف واضحة ومعلومات منتج دقيقة. تنطبق مبادئ المحتوى المفيد على البحث التقليدي وميزات البحث المدعومة بالذكاء الاصطناعي، ولا توجد صياغة تضمن إدراج الموقع في إجابة أو نتيجة بعينها.
               </p>
 
               <div className="mt-6 space-y-5 rounded-2xl border border-accent/15 bg-card-light p-5 dark:bg-card-dark sm:p-6">
@@ -199,13 +172,14 @@ export default function BlogArticle() {
             </section>
 
             <section aria-labelledby="references-heading" className="border-t border-accent/15 pt-6">
-              <h2 id="references-heading" className="mb-3 text-lg font-bold text-ink-light dark:text-ink-dark">المصادر</h2>
+              <h2 id="references-heading" className="mb-3 text-lg font-bold text-ink-light dark:text-ink-dark">مصادر الدراسة</h2>
               <ul className="grid gap-2 text-sm leading-7">
                 <li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" target="_blank" rel="noreferrer" className={linkClass}>Google Search Central — إنشاء محتوى مفيد يضع القارئ أولًا</a></li>
                 <li><a href="https://developers.google.com/search/docs/appearance/title-link" target="_blank" rel="noreferrer" className={linkClass}>Google Search Central — عناوين الصفحات في نتائج البحث</a></li>
                 <li><a href="https://developers.google.com/search/docs/appearance/snippet" target="_blank" rel="noreferrer" className={linkClass}>Google Search Central — المقتطفات في نتائج البحث</a></li>
                 <li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=ar" target="_blank" rel="noreferrer" className={linkClass}>Google Search Central — الظهور في ميزات البحث المعتمدة على الذكاء الاصطناعي</a></li>
-                <li><a href="https://help.salla.sa/article/%D8%AE%D8%B7%D9%88%D8%A7%D8%AA-%D8%AA%D8%AC%D9%87%D9%8A%D8%B2-%D8%A7%D9%84%D9%85%D8%AA%D8%AC%D8%B1-%D8%A5%D8%B6%D8%A7%D9%81%D8%A9-%D9%88%D8%B5%D9%81-%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA/fcugzznsrtocgp23w2lnvtk0" target="_blank" rel="noreferrer" className={linkClass}>مركز مساعدة سلة — كتابة وصف المنتجات</a></li>
+                <li><a href="https://developers.google.com/search/docs/specialty/ecommerce?hl=ar" target="_blank" rel="noreferrer" className={linkClass}>Google Search Central — أفضل ممارسات التجارة الإلكترونية في البحث</a></li>
+                <li><a href="https://help.salla.sa/article/%D8%A5%D8%B6%D8%A7%D9%81%D8%A9-%D9%85%D9%86%D8%AA%D8%AC-%D9%85%D9%84%D9%85%D9%88%D8%B3-%D8%AC%D8%A7%D9%87%D8%B2/j26383gile80wtexu77744u9" target="_blank" rel="noreferrer" className={linkClass}>مركز مساعدة سلة — إضافة منتج ملموس جاهز</a></li>
                 <li><a href="https://help.zid.sa/ar/products/product-details" target="_blank" rel="noreferrer" className={linkClass}>مركز مساعدة زد — تفاصيل المنتج</a></li>
                 <li><a href="https://ads.tiktok.com/resources/help/article/creative-best-practices" target="_blank" rel="noreferrer" className={linkClass}>TikTok for Business — أفضل ممارسات تصميم الإعلانات</a></li>
               </ul>
@@ -213,6 +187,7 @@ export default function BlogArticle() {
 
             <div className="flex flex-wrap gap-3 border-t border-accent/15 pt-6">
               <a href="/#services" className="rounded-xl bg-accent px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-accent-soft">استعراض الخدمات</a>
+              <a href="/#portfolio" className="rounded-xl border border-accent/30 px-5 py-3 text-sm font-bold text-ink-light transition hover:border-accent hover:text-accent dark:text-ink-dark">نماذج الأعمال</a>
               <a href="/#contact" className="rounded-xl border border-accent/30 px-5 py-3 text-sm font-bold text-ink-light transition hover:border-accent hover:text-accent dark:text-ink-dark">التواصل</a>
             </div>
           </div>

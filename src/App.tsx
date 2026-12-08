@@ -33,8 +33,8 @@ function App() {
           <About />
           <Services />
           <Portfolio />
-          <Blog />
           <Process />
+          <Blog />
           <FAQ />
           <FooterCTA />
         </main>
