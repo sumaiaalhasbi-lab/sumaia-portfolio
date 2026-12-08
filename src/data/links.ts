@@ -7,6 +7,7 @@ export const SECTIONS = [
   { id: 'services', ar: 'خدماتي', en: 'Services' },
   { id: 'videos', ar: 'الفيديوهات', en: 'Videos' },
   { id: 'posts', ar: 'محتوى المنشورات', en: 'Posts' },
+  { id: 'blog', ar: 'المقالات', en: 'Blog' },
   { id: 'process', ar: 'طريقة شغلي', en: 'Process' },
   { id: 'contact', ar: 'تواصل معي', en: 'Contact' },
 ] as const;

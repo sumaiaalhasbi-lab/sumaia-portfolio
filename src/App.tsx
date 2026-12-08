@@ -5,6 +5,7 @@ import Hero from '@/components/Hero';
 import Ticker, { About } from '@/components/Ticker';
 import Services from '@/components/Services';
 import Portfolio from '@/components/Portfolio';
+import Blog from '@/components/Blog';
 import { Process, FAQ, FooterCTA } from '@/components/Process';
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
           <About />
           <Services />
           <Portfolio />
+          <Blog />
           <Process />
           <FAQ />
           <FooterCTA />
