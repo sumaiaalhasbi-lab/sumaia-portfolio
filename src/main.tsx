@@ -9,6 +9,14 @@ if (!container) {
   throw new Error('Missing #root application container');
 }
 
+if (
+  window.location.pathname === '/' &&
+  window.location.search === '?v=2' &&
+  window.location.hash === '#blog-seo'
+) {
+  window.history.replaceState(null, '', '/');
+}
+
 const app = (
   <StrictMode>
     <App />

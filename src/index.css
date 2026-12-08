@@ -38,7 +38,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 body {
@@ -64,28 +64,38 @@ ul, ol {
   margin: 0;
 }
 
-/* تصغير العنوان الرئيسي الكبير وتخفيف سماكته */
+/* أحجام عناوين أهدأ ومتوازنة عبر الصفحات */
 h1 {
   font-family: 'ThmanyahSerifDisplay', 'Cairo', sans-serif !important;
-  font-size: clamp(28px, 3.6vw, 44px) !important;
-  font-weight: 800 !important;
-  line-height: 1.35 !important;
+  font-size: clamp(24px, 2.8vw, 34px) !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
   font-feature-settings: 'liga' 1, 'dlig' 1, 'ss01' 1;
 }
 
-/* تصغير عناوين الأقسام الفرعية */
+/* عناوين الأقسام */
 h2 {
   font-family: 'ThmanyahSerifDisplay', 'Cairo', sans-serif !important;
-  font-size: clamp(26px, 3.2vw, 38px) !important;
-  font-weight: 800 !important;
-  line-height: 1.35 !important;
+  font-size: clamp(21px, 2.35vw, 30px) !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
   font-feature-settings: 'liga' 1, 'dlig' 1, 'ss01' 1;
 }
 
-/* العناوين الصغيرة داخل البطاقات والأزرار */
-h3, h4 {
+/* العناوين داخل البطاقات والتفاصيل */
+h3 {
   font-family: 'ThmanyahSerifDisplay', 'Cairo', sans-serif !important;
+  font-size: clamp(18px, 1.8vw, 23px) !important;
   font-weight: 700 !important;
+  line-height: 1.45 !important;
+  font-feature-settings: 'liga' 1, 'dlig' 1, 'ss01' 1;
+}
+
+h4 {
+  font-family: 'ThmanyahSerifDisplay', 'Cairo', sans-serif !important;
+  font-size: clamp(16px, 1.45vw, 19px) !important;
+  font-weight: 700 !important;
+  line-height: 1.5 !important;
   font-feature-settings: 'liga' 1, 'dlig' 1, 'ss01' 1;
 }
 
@@ -94,9 +104,9 @@ nav a, button {
   font-weight: 700 !important;
 }
 
-/* تصغير النصوص الصغيرة والفقرات وجعلها مريحة للعين */
+/* نص أساسي أصغر مع بقاء القراءة مريحة */
 p {
-  font-size: 15px !important;
+  font-size: 14px !important;
   font-weight: 400 !important;
   line-height: 1.75 !important;
 }

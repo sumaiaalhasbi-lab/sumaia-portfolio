@@ -1,16 +1,37 @@
-# SEO research notes
+# ملاحظات SEO للموقع
 
-## Sources
-- https://www.yasseralhasbi.com/ — reference layout and exact typography names extracted from public CSS.
-- https://www.yasseralhasbi.com/blog/%D8%B1%D8%A4%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-2030-%D9%88%D8%AA%D9%85%D9%83%D9%8A%D9%86-%D8%A7%D9%84%D9%85%D8%B1%D8%A3%D8%A9-%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%8A%D8%A7/ — reference article card structure; do not copy article text.
-- https://developers.google.com/search/docs/appearance/structured-data/product — Product structured data reference.
-- https://developers.google.com/search/docs/fundamentals/creating-helpful-content — helpful content guidance.
-- https://developers.google.com/search/docs/monitor-debug/search-console-start — Search Console setup and monitoring.
-- https://help.zid.sa/ar/products/product-details — Zid product fields and SEO details.
-- https://help.salla.sa/article/%D8%AE%D8%B7%D9%88%D8%A7%D8%AA-%D8%AA%D8%AC%D9%87%D9%8A%D8%B2-%D8%A7%D9%84%D9%85%D8%AA%D8%AC%D8%B1-%D8%A5%D8%B6%D8%A7%D9%81%D8%A9-%D9%88%D8%B5%D9%81-%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA/fcugzznsrtocgp23w2lnvtk0 — Salla product-description guidance.
-- https://serajj.sa/service/%D8%A7%D8%AF%D8%A7%D8%B1%D8%A9-%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A/ — Saudi social-media service language.
+آخر تحديث: 8 ديسمبر 2026. النطاق هو خدمات كتابة المحتوى التسويقي والإعلاني للسوق السعودي، بما يشمل محتوى المتاجر الإلكترونية ووصف منتجات سلة وزد، وإدارة حسابات التواصل، والسكربتات الإعلانية القصيرة.
 
-## Research synthesis
-Primary opportunity clusters for this site: كاتبة محتوى سعودية، كاتب محتوى تسويقي سعودي، كتابة محتوى تسويقي في السعودية، كاتب محتوى إعلاني باللهجة السعودية، كتابة محتوى عن بعد السعودية، كتابة محتوى سوشيال ميديا باللهجة السعودية، كتابة وصف منتجات سلة وزد، وصف منتجات متوافق مع SEO، كتابة نصوص صفحات الهبوط السعودية، سكريبت إعلان باللهجة السعودية، خطة تسويق متجر إلكتروني، ومتجري يجيه زيارات ليش ما فيه طلبات.
+## نوايا البحث التي يخدمها الموقع
 
-Do not claim search volumes without a verified measurement source. Use one primary intent per page, natural synonyms, original examples, internal links, clear author/service information, and Search Console after deployment. Ranking first within days cannot be guaranteed.
+- طلب كتابة محتوى لمتجر إلكتروني أو كتابة محتوى تسويقي في السعودية.
+- طلب كتابة وصف منتجات سلة أو زد، وعناوين وأوصاف صفحات المنتجات.
+- طلب إدارة حسابات التواصل الاجتماعي وخطة محتوى وجدول نشر.
+- طلب كتابة محتوى إعلاني أو سكربت قصير باللهجة السعودية.
+- طلب تحسين محتوى المتجر لمحركات البحث، مع توضيح نطاق SEO وGEO/AEO من دون ضمان ترتيب أو ظهور.
+
+تُستخدم صيغ البحث داخل السياق المناسب في العنوان والوصف والنص. لا تُعرض قائمة كلمات مكررة أسفل المقال، ولا تُكرر العبارة لمجرد رفع كثافتها. هذه عبارات مرشحة بحسب نية الخدمة ولغة المنصات، وليست قياسًا لحجم البحث أو سجلًا لاستعلامات العملاء. لا توجد بيانات Search Console أو Keyword Planner موصولة هنا، لذلك لا تُوصف أي عبارة بأنها الأعلى بحثًا.
+
+## حقائق موثقة للاستخدام التحريري
+
+- تسمي سلة المهمة «كتابة وصف المنتجات»، وتوضح أن الوصف يبرز قيمة المنتج وفوائده، وتذكر إمكانية الاستعانة بمزودي خدمة لكتابة الأوصاف.
+- يتيح زد فصل الوصف المختصر عن التفصيلي. توضح صفحة المساعدة أن حد الوصف المختصر 250 حرفًا لكل لغة، وأن صفحة المنتج تضم عنوانًا ووصفًا مستقلين لمحركات البحث.
+- توضح Google أن مقتطف نتيجة البحث يُنشأ غالبًا من محتوى الصفحة، وقد يستخدم وصف meta عندما يراه أنسب. توصي Google بعناوين وصفية وأوصاف فريدة، ولا تضمن ظهور الوصف المحدد.
+- توصي Google بمحتوى مفيد للقارئ وبأفضل ممارسات SEO للميزات المعتمدة على الذكاء الاصطناعي؛ أهلية الظهور لا تعني ضمان الفهرسة أو الترتيب.
+- توصي إرشادات TikTok للإعلانات بتقديم الفكرة مبكرًا، واستخدام خطاف واضح ونقاط بيع ودعوة إلى إجراء. هذه توصيات إبداعية وليست ضمانًا لنتيجة الحملة.
+
+## المصادر
+
+- Google Search Central، المحتوى المفيد: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- Google Search Central، عناوين نتائج البحث: https://developers.google.com/search/docs/appearance/title-link
+- Google Search Central، المقتطفات: https://developers.google.com/search/docs/appearance/snippet
+- Google Search Central، تحسين الظهور في ميزات الذكاء الاصطناعي: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=ar
+- Google Search Central، التجارة الإلكترونية: https://developers.google.com/search/docs/specialty/ecommerce?hl=ar
+- Google Merchant Center، أوصاف المنتجات: https://support.google.com/merchants/answer/9479464?hl=ar
+- مركز مساعدة سلة، كتابة وصف المنتجات: https://help.salla.sa/article/%D8%AE%D8%B7%D9%88%D8%A7%D8%AA-%D8%AA%D8%AC%D9%87%D9%8A%D8%B2-%D8%A7%D9%84%D9%85%D8%AA%D8%AC%D8%B1-%D8%A5%D8%B6%D8%A7%D9%81%D8%A9-%D9%88%D8%B5%D9%81-%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA/fcugzznsrtocgp23w2lnvtk0
+- مركز مساعدة زد، تفاصيل المنتج: https://help.zid.sa/ar/products/product-details
+- TikTok for Business، أفضل ممارسات الإعلانات: https://ads.tiktok.com/resources/help/article/creative-best-practices
+
+## صورة غلاف المقال
+
+الصورة المستخدمة: «Person Writing on Notebook while Using a Laptop»، تصوير Kaboompics، عبر Pexels. صفحة الصورة: https://www.pexels.com/photo/person-writing-on-notebook-while-using-a-laptop-5387268/. ترخيص Pexels: https://www.pexels.com/license/. جرى تنزيل نسخة بعرض 1800 بكسل للموقع، ويظهر إسناد المصدر أسفل الصورة في صفحة الدراسة.

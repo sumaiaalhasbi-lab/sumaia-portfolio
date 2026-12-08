@@ -147,7 +147,7 @@ export default function Services() {
           {t('خدماتي', 'My Services')}
         </span>
         <h2 className="mt-4 text-2xl font-extrabold text-ink-light dark:text-ink-dark sm:text-[32px]">
-          {t('خدمات تصنع حضوراً رقمياً يتصدر ويبيع', 'Services that build a presence that ranks and sells')}
+          {t('خدمات تدعم الظهور وتشرح قيمة مشروعك', 'Services that support visibility and communicate your value')}
         </h2>
       </div>
 

@@ -25,11 +25,11 @@ const FAQS = [
   {
     ar: {
       q: 'كيف أختار كاتب محتوى متاجر إلكترونية مناسب؟',
-      a: 'ابحث عن كاتب يجمع بين المهارة البيعية والفهم التقني لمحركات البحث والذكاء الاصطناعي. أكتب محتوى ووصف منتجات متوافق مع SEO و GEO و AEO ليتصدر متجرك نتائج البحث التقليدية والذكية معاً.',
+      a: 'يعتمد الاختيار على نماذج أعمال واضحة وفهم نية البحث وكتابة معلومات دقيقة. تهيئة المحتوى تساعد محركات البحث على فهم الصفحة، لكنها لا تضمن ترتيبًا معينًا.',
     },
     en: {
       q: 'How do I choose the right e-commerce copywriter?',
-      a: 'Look for a writer who combines sales skill with technical understanding of search and AI. I write product content aligned with SEO, GEO, and AEO so your store ranks in both traditional and AI search results.',
+      a: 'Review work samples, search-intent knowledge, and factual writing. SEO helps search engines understand a page but cannot guarantee a specific ranking.',
     },
   },
   {
@@ -54,8 +54,8 @@ const FAQS = [
   },
   {
     ar: {
-      q: 'هل تصنعين فيديوهات الذكاء الاصطناعي والـ UGC؟',
-      a: 'نعم، أكتب السيناريوهات وأصنع فيديوهات الذكاء الاصطناعي بأسلوب إعلاني احترافي، بالإضافة إلى فيديوهات UGC بأسلوب تجريبي واقعي يبني الثقة ويدفع للتحويل.',
+      q: 'هل تشمل الخدمات فيديوهات الذكاء الاصطناعي والـ UGC؟',
+      a: 'نعم، تشمل كتابة السيناريوهات وصناعة فيديوهات الذكاء الاصطناعي بأسلوب إعلاني، إلى جانب فيديوهات UGC. يتحدد نطاق التنفيذ بحسب الخدمة المطلوبة.',
     },
     en: {
       q: 'Do you create AI and UGC videos?',
@@ -174,10 +174,10 @@ export function FooterCTA() {
           <div className="absolute -bottom-20 right-1/4 h-56 w-56 rounded-full bg-accent/15 blur-[100px]" />
         </div>
         <h2 className="mx-auto max-w-2xl text-2xl font-extrabold leading-snug text-ink-light dark:text-ink-dark sm:text-[32px]">
-          {t('بتبني متجر أو براند ومحتاج محتوى يتصدر ويبيع؟', 'Building a store or brand and need content that ranks and sells?')}
+          {t('هل يحتاج متجرك إلى محتوى واضح يساعد على الظهور ويشرح قيمة العرض؟', 'Does your store need clear content that supports visibility and explains the offer?')}
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-sm text-ink-light/70 dark:text-ink-dark/70">
-          {t('احكي لي عن مشروعك — وأنا أرتب لك خطة المحتوى والظهور.', 'Tell me about your project — and I’ll arrange your content and visibility plan.')}
+          {t('شارك تفاصيل مشروعك، ونرتب نطاق المحتوى المناسب له.', 'Share your project details, and we can define the right content scope.')}
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
