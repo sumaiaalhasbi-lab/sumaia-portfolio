@@ -24,7 +24,8 @@ export default {
         },
       },
       fontFamily: {
-        cairo: ['"IBM Plex Sans Arabic"', '"Cairo"', 'system-ui', 'sans-serif'],
+        sans: ['ThmanyahSans', 'Tajawal', 'sans-serif'],
+        display: ['ThmanyahSerifDisplay', 'Cairo', 'sans-serif'],
       },
       keyframes: {
         marquee: {
