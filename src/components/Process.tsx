@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown, MessageCircleQuestion, Plus } from 'lucide-react';
+import { MessageCircleQuestion, Plus } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 
 const STEPS = [
