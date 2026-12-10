@@ -3,74 +3,74 @@ import { X, ChevronLeft, ChevronRight, Eye, Play } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 
 const IMGS = [
-  '/images/social-1.jpg', '/images/social-2.jpg', '/images/social-3.jpg',
-  '/images/social-4.jpg', '/images/social-5.jpg', '/images/social-6.jpg',
+  '/images/social-1.webp', '/images/social-2.webp', '/images/social-3.webp',
+  '/images/social-4.webp', '/images/social-5.webp', '/images/social-6.webp',
 ];
 
-const POST_URLS = [
-  '/images/0.jpg',
-  '/images/1000121866.jpg',
-  '/images/1000126095.jpg',
-  '/images/post%20%20(31).jpg',
-  '/images/posts/9.jpg',
-  '/images/WhatsApp%20Image%202025-06-29%20at%201.37.12%20PM.jpeg',
-  '/images/WhatsApp%20Image%202025-08-09%20at%2010.02.36%20PM.jpeg',
-  '/images/WhatsApp%20Image%202025-08-09%20at%2010.02.37%20PM.jpeg',
-  '/images/post%20%20(8).jpg',
-  '/images/post%20%20(12).jpg',
-  '/images/post%20%20(16).jpg',
-  '/images/post%20%20(2).jpg',
-  '/images/post%20%20(9).png',
-  '/images/post%20%20(3).jpg',
-  '/images/post%20%20(10).png',
-  '/images/post%20%20(4).jpg',
-  '/images/post%20%20(2).jpeg',
-  '/images/post%20%20(1).png',
-  '/images/post%20%20(40).jpg',
-  '/images/post%20%20(6).png',
-  '/images/post%20%20(13).jpg',
-  '/images/post%20%20(17).jpg',
-  '/images/post%20%20(11).png',
-  '/images/post%20%20(5).png',
-  '/images/post%20%20(18).jpg',
-  '/images/post%20%20(19).jpg',
-  '/images/post%20%20(9).jpg',
-  '/images/post%20%20(20).jpg',
-  '/images/post%20%20(21).jpg',
-  '/images/post%20%20(1).jpeg',
-  '/images/post%20%20(22).jpg',
-  '/images/post%20%20(3).png',
-  '/images/post%20%20(23).jpg',
-  '/images/post%20%20(24).jpg',
-  '/images/post%20%20(25).jpg',
-  '/images/post%20%20(5).jpg',
-  '/images/post%20%20(26).jpg',
-  '/images/post%20%20(14).jpg',
-  '/images/post%20%20(41).jpg',
-  '/images/post%20%20(7).jpg',
-  '/images/post%20%20(7).png',
-  '/images/post%20%20(39).jpg',
-  '/images/post%20%20(4).png',
-  '/images/post%20%20(27).jpg',
-  '/images/post%20%20(28).jpg',
-  '/images/post%20%20(29).jpg',
-  '/images/post%20%20(30).jpg',
-  '/images/post%20%20(12).png',
-  '/images/post%20%20(31).jpg',
-  '/images/post%20%20(32).jpg',
-  '/images/post%20%20(15).jpg',
-  '/images/post%20%20(33).jpg',
-  '/images/post%20%20(11).jpg',
-  '/images/post%20%20(34).jpg',
-  '/images/post%20%20(35).jpg',
-  '/images/post%20%20(2).png',
-  '/images/post%20%20(10).jpg',
-  '/images/post%20%20(36).jpg',
-  '/images/post%20%20(1).jpg',
-  '/images/post%20%20(6).jpg',
-  '/images/post%20%20(8).png',
-  '/images/post%20%20(37).jpg',
-  '/images/post%20%20(38).jpg',
+const POST_IMAGES = [
+  { thumb: '/images/posts-webp/p01-thumb.webp', full: '/images/posts-webp/p01.webp' },
+  { thumb: '/images/posts-webp/p02-thumb.webp', full: '/images/posts-webp/p02.webp' },
+  { thumb: '/images/posts-webp/p03-thumb.webp', full: '/images/posts-webp/p03.webp' },
+  { thumb: '/images/posts-webp/p04-thumb.webp', full: '/images/posts-webp/p04.webp' },
+  { thumb: '/images/posts-webp/p05-thumb.webp', full: '/images/posts-webp/p05.webp' },
+  { thumb: '/images/posts-webp/p06-thumb.webp', full: '/images/posts-webp/p06.webp' },
+  { thumb: '/images/posts-webp/p07-thumb.webp', full: '/images/posts-webp/p07.webp' },
+  { thumb: '/images/posts-webp/p08-thumb.webp', full: '/images/posts-webp/p08.webp' },
+  { thumb: '/images/posts-webp/p09-thumb.webp', full: '/images/posts-webp/p09.webp' },
+  { thumb: '/images/posts-webp/p10-thumb.webp', full: '/images/posts-webp/p10.webp' },
+  { thumb: '/images/posts-webp/p11-thumb.webp', full: '/images/posts-webp/p11.webp' },
+  { thumb: '/images/posts-webp/p12-thumb.webp', full: '/images/posts-webp/p12.webp' },
+  { thumb: '/images/posts-webp/p13-thumb.webp', full: '/images/posts-webp/p13.webp' },
+  { thumb: '/images/posts-webp/p14-thumb.webp', full: '/images/posts-webp/p14.webp' },
+  { thumb: '/images/posts-webp/p15-thumb.webp', full: '/images/posts-webp/p15.webp' },
+  { thumb: '/images/posts-webp/p16-thumb.webp', full: '/images/posts-webp/p16.webp' },
+  { thumb: '/images/posts-webp/p17-thumb.webp', full: '/images/posts-webp/p17.webp' },
+  { thumb: '/images/posts-webp/p18-thumb.webp', full: '/images/posts-webp/p18.webp' },
+  { thumb: '/images/posts-webp/p19-thumb.webp', full: '/images/posts-webp/p19.webp' },
+  { thumb: '/images/posts-webp/p20-thumb.webp', full: '/images/posts-webp/p20.webp' },
+  { thumb: '/images/posts-webp/p21-thumb.webp', full: '/images/posts-webp/p21.webp' },
+  { thumb: '/images/posts-webp/p22-thumb.webp', full: '/images/posts-webp/p22.webp' },
+  { thumb: '/images/posts-webp/p23-thumb.webp', full: '/images/posts-webp/p23.webp' },
+  { thumb: '/images/posts-webp/p24-thumb.webp', full: '/images/posts-webp/p24.webp' },
+  { thumb: '/images/posts-webp/p25-thumb.webp', full: '/images/posts-webp/p25.webp' },
+  { thumb: '/images/posts-webp/p26-thumb.webp', full: '/images/posts-webp/p26.webp' },
+  { thumb: '/images/posts-webp/p27-thumb.webp', full: '/images/posts-webp/p27.webp' },
+  { thumb: '/images/posts-webp/p28-thumb.webp', full: '/images/posts-webp/p28.webp' },
+  { thumb: '/images/posts-webp/p29-thumb.webp', full: '/images/posts-webp/p29.webp' },
+  { thumb: '/images/posts-webp/p30-thumb.webp', full: '/images/posts-webp/p30.webp' },
+  { thumb: '/images/posts-webp/p31-thumb.webp', full: '/images/posts-webp/p31.webp' },
+  { thumb: '/images/posts-webp/p32-thumb.webp', full: '/images/posts-webp/p32.webp' },
+  { thumb: '/images/posts-webp/p33-thumb.webp', full: '/images/posts-webp/p33.webp' },
+  { thumb: '/images/posts-webp/p34-thumb.webp', full: '/images/posts-webp/p34.webp' },
+  { thumb: '/images/posts-webp/p35-thumb.webp', full: '/images/posts-webp/p35.webp' },
+  { thumb: '/images/posts-webp/p36-thumb.webp', full: '/images/posts-webp/p36.webp' },
+  { thumb: '/images/posts-webp/p37-thumb.webp', full: '/images/posts-webp/p37.webp' },
+  { thumb: '/images/posts-webp/p38-thumb.webp', full: '/images/posts-webp/p38.webp' },
+  { thumb: '/images/posts-webp/p39-thumb.webp', full: '/images/posts-webp/p39.webp' },
+  { thumb: '/images/posts-webp/p40-thumb.webp', full: '/images/posts-webp/p40.webp' },
+  { thumb: '/images/posts-webp/p41-thumb.webp', full: '/images/posts-webp/p41.webp' },
+  { thumb: '/images/posts-webp/p42-thumb.webp', full: '/images/posts-webp/p42.webp' },
+  { thumb: '/images/posts-webp/p43-thumb.webp', full: '/images/posts-webp/p43.webp' },
+  { thumb: '/images/posts-webp/p44-thumb.webp', full: '/images/posts-webp/p44.webp' },
+  { thumb: '/images/posts-webp/p45-thumb.webp', full: '/images/posts-webp/p45.webp' },
+  { thumb: '/images/posts-webp/p46-thumb.webp', full: '/images/posts-webp/p46.webp' },
+  { thumb: '/images/posts-webp/p47-thumb.webp', full: '/images/posts-webp/p47.webp' },
+  { thumb: '/images/posts-webp/p48-thumb.webp', full: '/images/posts-webp/p48.webp' },
+  { thumb: '/images/posts-webp/p49-thumb.webp', full: '/images/posts-webp/p49.webp' },
+  { thumb: '/images/posts-webp/p50-thumb.webp', full: '/images/posts-webp/p50.webp' },
+  { thumb: '/images/posts-webp/p51-thumb.webp', full: '/images/posts-webp/p51.webp' },
+  { thumb: '/images/posts-webp/p52-thumb.webp', full: '/images/posts-webp/p52.webp' },
+  { thumb: '/images/posts-webp/p53-thumb.webp', full: '/images/posts-webp/p53.webp' },
+  { thumb: '/images/posts-webp/p54-thumb.webp', full: '/images/posts-webp/p54.webp' },
+  { thumb: '/images/posts-webp/p55-thumb.webp', full: '/images/posts-webp/p55.webp' },
+  { thumb: '/images/posts-webp/p56-thumb.webp', full: '/images/posts-webp/p56.webp' },
+  { thumb: '/images/posts-webp/p57-thumb.webp', full: '/images/posts-webp/p57.webp' },
+  { thumb: '/images/posts-webp/p58-thumb.webp', full: '/images/posts-webp/p58.webp' },
+  { thumb: '/images/posts-webp/p59-thumb.webp', full: '/images/posts-webp/p59.webp' },
+  { thumb: '/images/posts-webp/p60-thumb.webp', full: '/images/posts-webp/p60.webp' },
+  { thumb: '/images/posts-webp/p61-thumb.webp', full: '/images/posts-webp/p61.webp' },
+  { thumb: '/images/posts-webp/p62-thumb.webp', full: '/images/posts-webp/p62.webp' },
+  { thumb: '/images/posts-webp/p63-thumb.webp', full: '/images/posts-webp/p63.webp' },
 ];
 
 const REELS = [
@@ -370,7 +370,7 @@ export default function Portfolio() {
             {t('محتوى منشورات السوشيال ميديا', 'Social Media Posts Content')}
           </h3>
           <span className="text-xs font-bold text-accent bg-accent/10 px-3 py-1 rounded-full">
-            {POST_URLS.length} {t('تصميم', 'Designs')}
+            {POST_IMAGES.length} {t('تصميم', 'Designs')}
           </span>
         </div>
 
@@ -382,16 +382,16 @@ export default function Portfolio() {
           className="no-scrollbar overflow-x-auto py-2 scroll-smooth"
         >
           <div className={'run-p gap-4 ' + (stopP || lightboxImg ? 'stop-all' : '')}>
-            {[...POST_URLS, ...POST_URLS].map((src, i) => (
+            {[...POST_IMAGES, ...POST_IMAGES].map((post, i) => (
               <button
                 key={i}
                 type="button"
-                onClick={() => setLightboxImg(src)}
+                onClick={() => setLightboxImg(post.full)}
                 className="h-[350px] shrink-0 overflow-hidden rounded-2xl border border-accent/20 bg-card-light dark:bg-card-dark hover:border-accent/60"
               >
                 <img
-                  src={src}
-                  alt={'Post ' + ((i % POST_URLS.length) + 1)}
+                  src={post.thumb}
+                  alt={'Post ' + ((i % POST_IMAGES.length) + 1)}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-auto object-contain transition duration-500 hover:scale-105"
