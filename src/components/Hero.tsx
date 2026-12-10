@@ -203,7 +203,7 @@ export default function Hero() {
             >
               <img
                 src={PROFILE_PHOTO}
-                alt="Sumaia Al-Hasbi"
+                alt="سمية الحاصبي — كاتبة محتوى تسويقي ومديرة حسابات سوشيال ميديا للمتاجر الإلكترونية"
                 style={{
                   WebkitMaskImage: 'linear-gradient(to bottom, black 62%, transparent 98%)',
                   maskImage: 'linear-gradient(to bottom, black 62%, transparent 98%)',

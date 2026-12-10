@@ -207,7 +207,7 @@ export default function Portfolio() {
               <div className="aspect-[9/16] overflow-hidden">
                 <img
                   src={src}
-                  alt={'Account ' + (i + 1)}
+                  alt={'حساب سوشيال ميديا مُدار لمتجر إلكتروني ' + (i + 1)}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 group-active:scale-105 group-focus:scale-105"
                 />
@@ -391,7 +391,7 @@ export default function Portfolio() {
               >
                 <img
                   src={post.thumb}
-                  alt={'Post ' + ((i % POST_IMAGES.length) + 1)}
+                  alt={'تصميم منشور سوشيال ميديا لمتجر إلكتروني ' + ((i % POST_IMAGES.length) + 1)}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-auto object-contain transition duration-500 hover:scale-105"
