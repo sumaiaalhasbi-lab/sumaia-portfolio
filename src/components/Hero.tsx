@@ -8,17 +8,17 @@ const PROFILE_PHOTO = '/images/sumaia-cutout.webp';
 const MY_LINKEDIN = ['https:/', 'www.linkedin.com', 'in', 'sumaiaalhasbi', ''].join('/');
 
 const TYPING_WORDS_AR = [
-  'إدارة حسابات التواصل الاجتماعي',
-  'ووصف منتجات المتاجر الإلكترونية',
-  'وفيديوهات الذكاء الاصطناعي و UGC',
-  'وخطط المحتوى والإعلانات',
+  'لمحتوى المتاجر والمنصات',
+  'لإدارة حسابات التواصل الاجتماعي',
+  'لوصف منتجات المتاجر الإلكترونية',
+  'لفيديوهات الذكاء الاصطناعي و UGC',
 ];
 
 const TYPING_WORDS_EN = [
+  'for stores and platforms',
   'social media management',
   'e-commerce product descriptions',
   'AI & UGC advertising videos',
-  'content plans & ad copy',
 ];
 
 export default function Hero() {
@@ -86,7 +86,7 @@ export default function Hero() {
 
           <h1 className="text-[24px] font-bold leading-[1.45] tracking-tight sm:text-[32px] sm:leading-[1.4]">
             <span className="block text-ink-light dark:text-white">
-              {t('كتابة محتوى تسويقي لمتاجر السعودية والخليج', 'Marketing content for stores in Saudi & the Gulf')}
+              {t('شريكك الإبداعي في عالم التسويق', 'Your creative partner in marketing')}
             </span>
             <span className="mt-2 block min-h-[1.6em]" style={{ color: '#f47b20' }}>
               {displayedText}
@@ -94,12 +94,12 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="max-w-xl text-base leading-relaxed text-ink-light/75 dark:text-ink-dark/75">
+          <h2 className="max-w-xl !font-sans !text-base !font-normal !leading-relaxed text-ink-light/75 dark:text-ink-dark/75">
             {t(
               'أساعدك في بناء حضور رقمي قوي لعلامتك التجارية من خلال كتابة المحتوى الإعلاني والتسويقي لمنصات التواصل الاجتماعي، وإعداد الخطط التحريرية للحملات، وصياغة محتوى ووصف منتجات المتاجر الإلكترونية بأسلوب بيعي متوافق مع محركات البحث والذكاء الاصطناعي.',
               'I help you build a strong digital presence for your brand through advertising and marketing content for social platforms, editorial plans for campaigns, and e-commerce product copy optimized for search engines and AI.'
             )}
-          </p>
+          </h2>
 
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
             <a
