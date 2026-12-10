@@ -1,12 +1,67 @@
+import { Children, cloneElement, isValidElement, type ReactNode } from 'react';
 import {
   BLOG_ARTICLE_DISPLAY_DATE,
+  BLOG_ARTICLE_FAQS,
   BLOG_ARTICLE_IMAGE,
   BLOG_ARTICLE_PUBLISHED_AT,
   BLOG_ARTICLE_SECTIONS,
   BLOG_ARTICLE_TITLE,
 } from '@/data/blogArticle';
 
-const linkClass = 'font-bold text-accent underline decoration-accent/40 underline-offset-4 transition hover:decoration-accent';
+const linkClass =
+  'font-bold text-accent underline decoration-accent/40 underline-offset-4 transition hover:decoration-accent';
+
+const h2Class = 'mb-3 text-lg font-bold text-ink-light dark:text-ink-dark';
+const h3Class = 'mb-2 mt-6 font-bold text-ink-light dark:text-ink-dark';
+const citeClass =
+  'align-super text-[11px] font-bold text-accent no-underline hover:underline';
+
+
+function List({
+  ordered = false,
+  className = '',
+  children,
+}: {
+  ordered?: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
+  const Tag = ordered ? 'ol' : 'ul';
+  const items = Children.toArray(children);
+  return (
+    <Tag className={`space-y-3 ${className}`}>
+      {items.map((child, index) => {
+        if (!isValidElement(child)) return child;
+        const item = child as React.ReactElement<{ children?: ReactNode; className?: string }>;
+        return cloneElement(
+          item,
+          { key: index, className: `flex items-start gap-3 ${item.props.className ?? ''}` },
+          <>
+            <span
+              aria-hidden="true"
+              className={
+                ordered
+                  ? 'mt-1 grid h-6 w-6 flex-none place-items-center rounded-full bg-accent/10 text-xs font-bold text-accent'
+                  : 'mt-[11px] h-1.5 w-1.5 flex-none rounded-full bg-accent/70'
+              }
+            >
+              {ordered ? index + 1 : ''}
+            </span>
+            <span className="min-w-0">{item.props.children}</span>
+          </>,
+        );
+      })}
+    </Tag>
+  );
+}
+
+function Cite({ id }: { id: number }) {
+  return (
+    <a href="#references" className={citeClass} aria-label="اضغط للوصول إلى المراجع">
+      [{id}]
+    </a>
+  );
+}
 
 export default function BlogArticle() {
   return (
@@ -23,18 +78,24 @@ export default function BlogArticle() {
       <article>
         <div className="mx-auto max-w-4xl">
           <div className="mb-4 flex flex-wrap items-center gap-3 text-xs font-semibold text-ink-light/60 dark:text-ink-dark/60">
-            <span>دراسة تطبيقية</span>
+            <span>دليل تطبيقي</span>
             <span aria-hidden="true">•</span>
             <time dateTime={BLOG_ARTICLE_PUBLISHED_AT}>{BLOG_ARTICLE_DISPLAY_DATE}</time>
+            <span aria-hidden="true">•</span>
+            <span>مدة القراءة 12 دقيقة</span>
           </div>
           <h1 className="max-w-4xl text-ink-light dark:text-ink-dark">{BLOG_ARTICLE_TITLE}</h1>
           <p className="mt-4 max-w-3xl text-base leading-8 text-ink-light/75 dark:text-ink-dark/75">
-            كيف يتكامل وصف المنتج، ومحتوى التواصل الاجتماعي، والنص الإعلاني في رحلة شراء واحدة؟ قراءة عملية مبنية على خدمات الموقع وإرشادات المنصات الرسمية.
+            كيف يُكتب وصف المنتج ليفهمه العميل فيقرر الشراء، ويفهمه محرك البحث فيرشّح الصفحة لسؤال يبحث
+            عنه العميل فعلًا — بحدود الحقول الفعلية في سلة وزد، وبالمراجع الرسمية.
+          </p>
+          <p className="mt-3 text-sm font-semibold text-ink-light/70 dark:text-ink-dark/70">
+            بقلم سمية الحاصبي — كاتبة محتوى متاجر إلكترونية، 4 سنوات في السوق الخليجي
           </p>
           <figure className="mt-7 overflow-hidden rounded-3xl border border-accent/15 bg-card-light shadow-lg dark:bg-card-dark">
             <img
               src={BLOG_ARTICLE_IMAGE}
-              alt="حاسوب محمول مفتوح على خطة محتوى أثناء إعداد مواد تسويقية"
+              alt="حاسوب محمول مفتوح على خطة محتوى أثناء إعداد وصف منتجات لمتجر إلكتروني"
               className="aspect-[16/8] w-full object-cover"
               width="1800"
               height="1200"
@@ -44,8 +105,8 @@ export default function BlogArticle() {
 
         <div className="mt-9 grid gap-8 lg:grid-cols-[250px_minmax(0,1fr)] lg:items-start">
           <aside className="h-fit rounded-2xl border border-accent/20 bg-accent/5 p-5 lg:sticky lg:top-6">
-            <h2 className="mb-4 text-lg font-bold text-ink-light dark:text-ink-dark">محتويات الدراسة</h2>
-            <nav aria-label="محتويات الدراسة">
+            <h2 className="mb-4 text-lg font-bold text-ink-light dark:text-ink-dark">محتويات الدليل</h2>
+            <nav aria-label="محتويات الدليل">
               <ol className="grid gap-3">
                 {BLOG_ARTICLE_SECTIONS.map((section) => (
                   <li key={section.id}>
@@ -59,130 +120,542 @@ export default function BlogArticle() {
           </aside>
 
           <div className="min-w-0 space-y-9 text-[15px] leading-8 text-ink-light/85 dark:text-ink-dark/85">
-            <section id="executive-summary" className="scroll-mt-8 rounded-2xl border border-accent/20 bg-accent/5 p-5 sm:p-7">
-              <h2 className="mb-3 text-xl font-bold text-ink-light dark:text-ink-dark">الملخص التنفيذي</h2>
+            <section id="intro" className="scroll-mt-8 rounded-2xl border border-accent/20 bg-accent/5 p-5 sm:p-7">
+              <h2 className={h2Class}>01 — لماذا دليل عن الوصف تحديدًا</h2>
               <p>
-                يحتاج المتجر السعودي إلى محتوى يشرح المنتج بوضوح، ويجيب عن أسئلة العميل، ويقوده من صفحة المنتج إلى خطوة الشراء. يبدأ ذلك بوصف دقيق للمنتج، ثم يستمر عبر منشورات التواصل الاجتماعي والنصوص الإعلانية التي تناسب كل منصة. لكل صفحة غرض بحثي وتسويقي مختلف؛ لذلك توزَّع العبارات ذات الصلة على صفحاتها بدل تكرارها في كل موضع.
+                كل ريال يُصرف على الإعلانات ينتهي عند صفحة منتج. إن لم يجد العميل هناك جوابه — المقاس،
+                الخامة، ماذا يشمل الطلب، وماذا يحدث بعد الدفع — يعود إلى نتيجة البحث، وقد لا يعود إلى متجرك.
               </p>
               <p className="mt-3">
-                توضح هذه الدراسة طريقة ربط خدمات كتابة المحتوى التسويقي، وكتابة وصف منتجات سلة وزد، وإدارة حسابات التواصل، وكتابة سكربت الإعلان بخطة واحدة. تهيئة المحتوى تساعد محركات البحث على فهم الصفحة، لكنها لا تضمن ترتيبًا محددًا أو مبيعات بعينها.
+                وصف المنتج هو النص الوحيد في المتجر الذي يخدم قرار الشراء ومحرك البحث في الوقت نفسه؛ ولهذا
+                يستحق دليلًا مستقلًا، لا فقرة ضمن مقال عام. هذا الدليل لا يتناول السوشيال ميديا ولا الإعلانات
+                ولا الخطط التحريرية، إلا حين يكون لها أثر مباشر على الوصف.
               </p>
-            </section>
-
-            <section id="introduction" className="scroll-mt-8">
-              <h2 className="mb-3 font-bold text-ink-light dark:text-ink-dark">01 — المقدمة</h2>
-              <p>
-                يبحث أصحاب المتاجر عن حلول عملية مثل كتابة محتوى لمتجر إلكتروني، وكتابة وصف منتجات لمتجر سلة أو زد، وإدارة حسابات التواصل الاجتماعي، وإعداد خطة محتوى شهرية. هذه الطلبات مترابطة، لكنها ليست خدمة واحدة: وصف المنتج يشرح ما يُباع، والمنشور يفتح الحوار مع الجمهور، والإعلان يوجّه إلى فعل واضح.
-              </p>
-              <p className="mt-3">
-                تظهر قيمة كاتب المحتوى التسويقي حين تتحول معلومات المنتج إلى رسالة مفهومة ومناسبة للعميل والمنصة. أما اللهجة السعودية فتناسب بعض الإعلانات والمنشورات القصيرة عندما تنسجم مع صوت العلامة التجارية، بينما تبقى العربية الواضحة خيارًا مناسبًا لصفحات الخدمات والتفاصيل الرسمية.
-              </p>
-            </section>
-
-            <section id="research-question" className="scroll-mt-8">
-              <h2 className="mb-3 font-bold text-ink-light dark:text-ink-dark">02 — سؤال الدراسة</h2>
-              <p>
-                كيف يُبنى محتوى تسويقي لمتجر سعودي يشرح قيمة المنتج، ويخدم نية البحث، ويصلح للاستخدام في صفحة المنتج ومنصات التواصل والإعلان من دون حشو أو وعود غير مثبتة؟
-              </p>
-            </section>
-
-            <section id="methodology" className="scroll-mt-8">
-              <h2 className="mb-3 font-bold text-ink-light dark:text-ink-dark">03 — المنهجية</h2>
-              <p>
-                تجمع الدراسة بين الخدمات المعروضة في الموقع وإرشادات Google الرسمية ومراكز مساعدة سلة وزد وإرشادات TikTok للأعمال. وصُنفت عبارات البحث بحسب نية صاحب المتجر، مثل طلب كتابة وصف المنتجات أو إدارة حسابات التواصل أو إعداد سكربت إعلاني.
-              </p>
-              <p className="mt-3">
-                العبارات المستخدمة في النص صيغ مرشحة مرتبطة بلغة الخدمات والأسئلة الشائعة، وليست تقريرًا عن حجم بحث أو ترتيب كلمات. تقدير الطلب الفعلي يحتاج بيانات من أدوات مثل Google Search Console أو Keyword Planner. وتوصي Google بأن يكون المحتوى مفيدًا للقارئ، لا مكتوبًا لمجرد التأثير في ترتيب النتائج، ولا تفرض طولًا معينًا للمقال.
-              </p>
-            </section>
-
-            <section id="marketing-content" className="scroll-mt-8">
-              <h2 className="mb-3 font-bold text-ink-light dark:text-ink-dark">04 — كتابة المحتوى التسويقي</h2>
-              <p>
-                تبدأ كتابة المحتوى التسويقي بتحديد هدف الصفحة: تعريف بخدمة، شرح منتج، جمع طلبات، أو توجيه إلى التواصل. بعد ذلك تُجمع المعلومات الأساسية عن الجمهور والعرض وما يميّز المنتج، ثم يُختار أسلوب اللغة والقناة. هذا الترتيب يجعل طلبات مثل كتابة محتوى إعلاني باللهجة السعودية أو كتابة محتوى تسويقي في السعودية أكثر تحديدًا وقابلية للتنفيذ.
-              </p>
-              <p className="mt-3">
-                تشمل إدارة حسابات التواصل الاجتماعي كتابة محتوى السوشيال ميديا وتنظيمه في تقويم نشر يربط بين الموضوعات. يختلف أسلوب كتابة محتوى إنستغرام عن تيك توك وسناب شات بحسب طبيعة المنصة وطول النص وطريقة التفاعل. ويمكن أن يشرح منشور ميزة منتج، ويعرض آخر طريقة استخدامه، بينما يجيب ثالث عن سؤال متكرر.
-              </p>
-              <p className="mt-3">
-                تتضمن صفحة الخدمة بوضوح ما يدخل في نطاق التنفيذ: كتابة المنشورات، إعداد خطة المحتوى، الجدولة أو التنسيق، كتابة النصوص الإعلانية، أو التقارير. هذا يشرح للعميل ما سيستلمه، ويمنع الخلط بين كتابة النص وإدارة الحملة أو إنتاج الفيديو.
-              </p>
-            </section>
-
-            <section id="store-product-copy" className="scroll-mt-8">
-              <h2 className="mb-3 font-bold text-ink-light dark:text-ink-dark">05 — وصف منتجات سلة وزد</h2>
-              <p>
-                وصف المنتج الجيد يقدّم المعلومات التي يحتاجها العميل لاتخاذ قرار: نوع المنتج، استخدامه، خصائصه المؤكدة، المقاس أو المادة عند انطباقها، وما يميّزه عن الخيارات المشابهة. لا تُضاف مزايا أو نتائج غير موجودة في بيانات المتجر. وتعرض صفحة إضافة المنتج في سلة حقول البيانات الأساسية وتفاصيل المنتج التي تُبنى عليها صياغة وصف دقيق.
-              </p>
-              <p className="mt-3">
-                في زد، يمكن فصل الوصف المختصر عن الوصف التفصيلي. يتيح الوصف المختصر ما يصل إلى 250 حرفًا لكل لغة، بينما يدعم الوصف التفصيلي معلومات وتنسيقات أوسع. وتضم صفحة المنتج أيضًا حقولًا مستقلة لعنوان الصفحة ووصفها لمحركات البحث. لذلك تتطلب كتابة وصف منتجات سلة وزد مراجعة الحقول الفعلية في المنصة، لا لصق النص نفسه في كل مكان.
-              </p>
-              <p className="mt-3">
-                توصي Google بعناوين وصفية موجزة وأوصاف صفحات فريدة. وقد يُنشأ مقتطف البحث من محتوى الصفحة نفسها بدل الوصف التعريفي، كما قد يختلف طوله بحسب الجهاز. لهذا ينبغي أن يصف عنوان المنتج محتواه بدقة، وأن يقدّم الوصف سببًا مفيدًا لزيارة الصفحة من دون تكرار مصطنع لعبارة البحث.
-              </p>
-              <p className="mt-3">
-                يمكنك استكشاف{' '}
-                <a href="/#services" className={linkClass}>خدمات كتابة محتوى المتاجر</a>
-                {' '}والاطلاع على{' '}
-                <a href="/#portfolio" className={linkClass}>نماذج الأعمال</a>
-                {' '}المعروضة في الموقع.
-              </p>
-            </section>
-
-            <section id="discussion" className="scroll-mt-8">
-              <h2 className="mb-3 font-bold text-ink-light dark:text-ink-dark">06 — مناقشة النتائج</h2>
-              <p>
-                توضح المقارنة أن المحتوى يخدم ثلاث مراحل متصلة: اكتشاف المنتج، فهم فائدته، ثم اتخاذ الإجراء. لهذا يرتبط وصف منتجات المتجر بمحتوى السوشيال ميديا والإعلان، لكن لكل قناة صياغتها وقياسها الخاص. وعبارات مثل كتابة محتوى لمتجر إلكتروني، كتابة وصف منتجات سلة، كتابة وصف منتجات زد، وكتابة سكربت إعلان باللهجة السعودية تُذكر حيث تشرح خدمة حقيقية، لا كسطر منفصل أسفل المقال.
-              </p>
-              <p className="mt-3">
-                في الفيديو الإعلاني القصير، توصي إرشادات TikTok للأعمال بعرض الفكرة الأساسية في أول ثلاث ثوانٍ، واستخدام خطاف واضح في البداية، ثم نقاط بيع ودعوة مباشرة إلى إجراء. كما توصي بإطار عمودي 9:16 عند إعداد الإعلان للمنصة. هذه إرشادات إنتاج إبداعي، وليست ضمانًا لنتيجة الحملة.
-              </p>
-              <p className="mt-3">
-                يجب كذلك توضيح الفرق بين كتابة سكربت UGC وبين تصوير الفيديو أو إنتاجه. وينطبق الأمر نفسه على كتابة سكربت فيديو بالذكاء الاصطناعي: يتحدد نطاق الخدمة بحسب ما إذا كان التسليم نصًا فقط أو يشمل تنفيذ الفيديو. هذا الوضوح يساعد صاحب المتجر على مقارنة العروض ومعرفة ما سيستلمه.
-              </p>
-              <p className="mt-3">
-                أما تحسين SEO لمتجر إلكتروني، فيبدأ من صفحات قابلة للزحف وعناوين وأوصاف واضحة ومعلومات منتج دقيقة. تنطبق مبادئ المحتوى المفيد على البحث التقليدي وميزات البحث المدعومة بالذكاء الاصطناعي، ولا توجد صياغة تضمن إدراج الموقع في إجابة أو نتيجة بعينها.
-              </p>
-
-              <div className="mt-6 space-y-5 rounded-2xl border border-accent/15 bg-card-light p-5 dark:bg-card-dark sm:p-6">
-                <h3 className="font-bold text-ink-light dark:text-ink-dark">أسئلة يطرحها أصحاب المتاجر</h3>
-                <div>
-                  <h4 className="font-bold text-ink-light dark:text-ink-dark">هل تهيئة وصف المنتج تضمن ظهوره في Google؟</h4>
-                  <p className="mt-1">لا يوجد ضمان لترتيب أو ظهور محدد. تساعد البيانات الواضحة والعناوين الدقيقة محرك البحث على فهم الصفحة، بينما يتأثر الظهور بعوامل أخرى تتجاوز نص الوصف.</p>
-                </div>
-                <div>
-                  <h4 className="font-bold text-ink-light dark:text-ink-dark">ما المعلومات المطلوبة لكتابة وصف منتجات سلة أو زد؟</h4>
-                  <p className="mt-1">اسم المنتج، مواصفاته الفعلية، صوره، استخدامه، مزاياه، الجمهور المقصود، وأي قيود أو تعليمات خاصة بالعلامة. كلما كانت البيانات أدق، قلّ احتمال إدخال معلومة غير صحيحة.</p>
-                </div>
-                <div>
-                  <h4 className="font-bold text-ink-light dark:text-ink-dark">هل كتابة سكربت UGC تعني إنتاج الفيديو؟</h4>
-                  <p className="mt-1">ليس بالضرورة. قد يكون التسليم سكربتًا فقط، وقد يشمل التصوير أو المونتاج إذا كانت هذه الأعمال ضمن الاتفاق. يوضح نطاق الخدمة ذلك قبل البدء.</p>
-                </div>
+              <h3 className="mt-5 mb-2 font-bold text-ink-light dark:text-ink-dark">كيف بُني الدليل</h3>
+              <p>يعتمد الدليل على مصدرين فقط، لأن ما بعدهما آراء:</p>
+              <List className="mt-2">
+                <li>
+                  <strong>الوثائق الرسمية لمحركات البحث:</strong> دليل Google Search Central حول المحتوى
+                  المفيد، والعناوين، والمقتطفات، وبيانات المنتج المنظمة، وميزات البحث التوليدية.
+                </li>
+                <li>
+                  <strong>وثائق المنصات التي يُكتب فيها الوصف فعليًا:</strong> مركز مساعدة سلة (تحديث أغسطس
+                  2026) ومركز مساعدة زد (تحديث أكتوبر 2026)، لأن الحقول والحدود تختلف بين المنصتين ولا يصح
+                  نسخ نص واحد فيهما.
+                </li>
+              </List>
+              <div className="mt-4 rounded-xl border border-accent/25 bg-white/60 p-4 dark:bg-black/30">
+                <p className="text-sm font-bold text-ink-light dark:text-ink-dark">قبل أن تبدأ</p>
+                <p className="mt-1 text-sm leading-7">
+                  هذا الدليل لا يضمن ترتيبًا في نتائج البحث ولا مبيعات، ولا يوجد نص يضمن ذلك. ما يضمنه هو أن
+                  تصبح صفحة المنتج واضحة ودقيقة وقابلة للفهم من الإنسان ومحرك البحث معًا — وهذا ما يظهر أثره
+                  على المدى الطويل.
+                </p>
               </div>
             </section>
 
-            <section id="conclusion" className="scroll-mt-8">
-              <h2 className="mb-3 font-bold text-ink-light dark:text-ink-dark">07 — الخاتمة</h2>
+            <section id="criteria" className="scroll-mt-8">
+              <h2 className={h2Class}>02 — أربعة معايير تفصل الوصف الجيد عن الوصف العادي</h2>
+
+              <h3 className={h3Class}>١. الدقة قبل الجمال</h3>
               <p>
-                يبدأ المحتوى التسويقي الفعّال من معلومات صحيحة عن المنتج والجمهور والهدف، ثم يتوزع على صفحة المتجر والمنشورات والإعلانات بما يناسب كل قناة. كتابة وصف منتجات سلة وزد، وإدارة حسابات التواصل، وصياغة الإعلانات خدمات مترابطة، لكن لكل منها نطاقًا ومخرجًا واضحًا.
+                كل خاصية في الوصف يجب أن تكون موجودة في بيانات المنتج عندك. الوصف الجميل بخاصية غير صحيحة
+                يُنتج طلب إرجاع، والإرجاع أغلى من أي كلمة مفتاحية.
               </p>
-              <p className="mt-3">
-                عندما يشرح الموقع هذه الخدمات بلغة مباشرة، ويعرض أمثلة العمل وطريقة التنفيذ، يسهل على صاحب المشروع اختيار ما يحتاجه. وتبقى النتائج مرتبطة بجودة العرض وتجربة المتجر والقياس والتحسين المستمر، لا بتكرار الكلمات وحده.
+
+              <h3 className={h3Class}>٢. الاكتمال يجيب عن الأسئلة الخمسة</h3>
+              <p>
+                ما هو المنتج؟ لمن؟ ما الذي يجعله مختلفًا؟ ماذا يشمل الطلب؟ وماذا يحدث بعد الشراء من شحن
+                واستبدال؟ الوصف الذي يترك سؤالين منها يُنتج محادثة على واتساب لكل عميل تقريبًا.
+              </p>
+
+              <h3 className={h3Class}>٣. مطابقة نية القارئ</h3>
+              <p>
+                من يبحث «مكواة شعر للسفر» يريد جوابًا عن الحجم والجهد، لا فقرة عن تاريخ العلامة. ومن يفتح
+                صفحة المنتج من إعلان يريد التأكيد أن هذا ما شاهده في الإعلان بالضبط.
+              </p>
+
+              <h3 className={h3Class}>٤. قابلة للقراءة على الجوال</h3>
+              <p>
+                الوصف يُقرأ أغلب الوقت على شاشة صغيرة. الفقرة الطويلة والنقش الإنشائي يخسران القارئ قبل أن
+                يصل إلى المواصفة، والعناوين والنقاط هي ما يعيده إلى السياق.
               </p>
             </section>
 
-            <section aria-labelledby="references-heading" className="border-t border-accent/15 pt-6">
-              <h2 id="references-heading" className="mb-3 text-lg font-bold text-ink-light dark:text-ink-dark">مصادر الدراسة</h2>
-              <ul className="grid gap-2 text-sm leading-7">
-                <li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" target="_blank" rel="noreferrer" className={linkClass}>Google Search Central — إنشاء محتوى مفيد يضع القارئ أولًا</a></li>
-                <li><a href="https://developers.google.com/search/docs/appearance/title-link" target="_blank" rel="noreferrer" className={linkClass}>Google Search Central — عناوين الصفحات في نتائج البحث</a></li>
-                <li><a href="https://developers.google.com/search/docs/appearance/snippet" target="_blank" rel="noreferrer" className={linkClass}>Google Search Central — المقتطفات في نتائج البحث</a></li>
-                <li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide?hl=ar" target="_blank" rel="noreferrer" className={linkClass}>Google Search Central — الظهور في ميزات البحث المعتمدة على الذكاء الاصطناعي</a></li>
-                <li><a href="https://developers.google.com/search/docs/specialty/ecommerce?hl=ar" target="_blank" rel="noreferrer" className={linkClass}>Google Search Central — أفضل ممارسات التجارة الإلكترونية في البحث</a></li>
-                <li><a href="https://help.salla.sa/article/%D8%A5%D8%B6%D8%A7%D9%81%D8%A9-%D9%85%D9%86%D8%AA%D8%AC-%D9%85%D9%84%D9%85%D9%88%D8%B3-%D8%AC%D8%A7%D9%87%D8%B2/j26383gile80wtexu77744u9" target="_blank" rel="noreferrer" className={linkClass}>مركز مساعدة سلة — إضافة منتج ملموس جاهز</a></li>
-                <li><a href="https://help.zid.sa/ar/products/product-details" target="_blank" rel="noreferrer" className={linkClass}>مركز مساعدة زد — تفاصيل المنتج</a></li>
-                <li><a href="https://ads.tiktok.com/resources/help/article/creative-best-practices" target="_blank" rel="noreferrer" className={linkClass}>TikTok for Business — أفضل ممارسات تصميم الإعلانات</a></li>
+            <section id="fields" className="scroll-mt-8">
+              <h2 className={h2Class}>03 — الحقول التي يُكتب فيها الوصف فعليًا</h2>
+              <p>
+                هذا هو الجزء الذي يتغير من منصة إلى أخرى. الأرقام أدناه منقولة من مركز المساعدة الرسمي لكل
+                منصة <Cite id={6} />
+                <Cite id={7} />، لا من مقال وسيط.
+              </p>
+
+              <div className="my-5 overflow-x-auto rounded-2xl border border-accent/15">
+                <table className="w-full min-w-[560px] border-collapse text-sm leading-7">
+                  <caption className="px-4 pt-4 text-start text-xs font-semibold text-ink-light/60 dark:text-ink-dark/60">
+                    حدود الحقول كما توثّقها سلة وزد — مراجعة أكتوبر/أغسطس 2026.
+                  </caption>
+                  <thead>
+                    <tr className="bg-accent/5">
+                      <th scope="col" className="px-4 py-3 text-start font-bold text-ink-light dark:text-ink-dark">الحقل</th>
+                      <th scope="col" className="px-4 py-3 text-start font-bold text-ink-light dark:text-ink-dark">في سلة</th>
+                      <th scope="col" className="px-4 py-3 text-start font-bold text-ink-light dark:text-ink-dark">في زد</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-t border-accent/10">
+                      <td className="px-4 py-3 align-top font-semibold">الوصف المختصر</td>
+                      <td className="px-4 py-3 align-top">
+                        لا يوجد حقل منفصل بهذا الاسم؛ الوصف يُكتب في صفحة بيانات المنتج.
+                      </td>
+                      <td className="px-4 py-3 align-top">
+                        حتى <strong>250 حرفًا لكل لغة</strong>، بتنسيق بسيط، ويظهر تحت الاسم في معاينة المنتج.
+                      </td>
+                    </tr>
+                    <tr className="border-t border-accent/10">
+                      <td className="px-4 py-3 align-top font-semibold">الوصف التفصيلي</td>
+                      <td className="px-4 py-3 align-top">وصف المنتج في صفحة بيانات المنتج.</td>
+                      <td className="px-4 py-3 align-top">
+                        محرر كامل فيه عناوين وقوائم وجداول وصور وفيديو، <strong>بلا حد للطول</strong>.
+                      </td>
+                    </tr>
+                    <tr className="border-t border-accent/10">
+                      <td className="px-4 py-3 align-top font-semibold">عنوان صفحة المنتج</td>
+                      <td className="px-4 py-3 align-top">من «بيانات المنتج» ← قسم «تحسينات SEO».</td>
+                      <td className="px-4 py-3 align-top">
+                        حتى <strong>256 حرفًا</strong>، والأفضل أن يبقى في حدود <strong>70 حرفًا</strong> لأن
+                        النتائج تقتطع الزائد.
+                      </td>
+                    </tr>
+                    <tr className="border-t border-accent/10">
+                      <td className="px-4 py-3 align-top font-semibold">وصف صفحة المنتج</td>
+                      <td className="px-4 py-3 align-top">وصف خاص بالصفحة من القسم نفسه.</td>
+                      <td className="px-4 py-3 align-top">
+                        حتى <strong>160 حرفًا</strong>، وفيه عدّاد للحروف.
+                      </td>
+                    </tr>
+                    <tr className="border-t border-accent/10">
+                      <td className="px-4 py-3 align-top font-semibold">الرابط (Slug)</td>
+                      <td className="px-4 py-3 align-top">يمكن تركه فارغًا، فيُعيَّن الرابط الافتراضي للمنتج.</td>
+                      <td className="px-4 py-3 align-top">
+                        الجزء الأخير من عنوان المنتج، ويأتي بعد <code className="rounded bg-black/5 px-1 dark:bg-white/10">products/</code>.
+                      </td>
+                    </tr>
+                    <tr className="border-t border-accent/10">
+                      <td className="px-4 py-3 align-top font-semibold">النص البديل للصور</td>
+                      <td className="px-4 py-3 align-top">
+                        من صفحة المنتجات ← «إضافة صورة أو فيديو» ← حقل Alt ← وصف الصورة.
+                      </td>
+                      <td className="px-4 py-3 align-top">
+                        حقل «النص البديل» داخل نافذة الصورة، بالعربية والإنجليزية.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3 className={h3Class}>أربع نتائج عملية من الجدول</h3>
+              <List className="mt-0">
+                <li>
+                  <strong>الوصف المختصر في زد ليس نسخة مصغّرة من التفصيلي:</strong> هو النص الذي يظهر في بطاقة
+                  المنتج، و250 حرفًا لا تتسع لأكثر من فكرة واحدة واضحة.
+                </li>
+                <li>
+                  <strong>حقل العنوان يسمح بـ256 حرفًا، لكن Google تقتطع العنوان لتناسب عرض الجهاز</strong>
+                  <Cite id={2} />؛ فالكتابة الطويلة اختيار خاطئ، والكتابة المشتّتة أسوأ.
+                </li>
+                <li>
+                  <strong>وصف صفحة البحث حقل مختلف عن الوصف المرئي:</strong> من ينسخ الوصف التفصيلي في حقل
+                  المقتطف يكتب نصًا طويلًا يقتطعه محرك البحث من منتصفه.
+                </li>
+                <li>
+                  <strong>إهمال الحقلين لا يترك فراغًا:</strong> إن تركت عنوان الصفحة ووصفها فارغين، استعملت
+                  محركات البحث اسم المنتج ووصفه <Cite id={7} /> — أي نصًا عامًا لم تكتبه أنت.
+                </li>
+              </List>
+            </section>
+
+            <section id="google" className="scroll-mt-8">
+              <h2 className={h2Class}>04 — ما تقوله Google بالضبط</h2>
+              <p>
+                هذا الفصل يلخّص ما ورد في الوثائق الرسمية، مع الإشارة إلى المرجع الذي يدعم كل نقطة. لم أضف
+                قاعدة لم تُذكر.
+              </p>
+
+              <h3 className={h3Class}>عنوان النتيجة (Title link)</h3>
+              <p>
+                توصي Google بكتابة نص وصفي وموجز في وسم العنوان، وتنصح بتجنّب التوصيفات المبهمة، وبالابتعاد عن
+                حشو الكلمات المفتاحية، وتوضح أن العنوان يُقتطع في النتائج ليلائم عرض الجهاز <Cite id={2} />.
+                كما قد تُنشئ Google عنوانًا بديلًا من محتوى الصفحة إذا رأت أنه أدق من العنوان المكتوب.
+              </p>
+
+              <h3 className={h3Class}>المقتطف (Snippet)</h3>
+              <p>
+                يُبنى المقتطف أساسًا من محتوى الصفحة، وقد تستخدم Google وصف الصفحة (Meta Description) إذا كان
+                أدق في نظرها، وتُظهر مقتطفات مختلفة لبحثات مختلفة. ولا تفرض حدًا لطول الوصف، لكنها تقتطع
+                المعروض منه <Cite id={3} />. النتيجة: الحقل المكتوب مادة مرشحة، والمقتطف قد يأتي من الوصف
+                المرئي — فالاثنان يجب أن يكونا واضحين، لا واحدًا فقط.
+              </p>
+
+              <h3 className={h3Class}>المحتوى المفيد والثقة</h3>
+              <p>
+                تُرتّب Google المعلومات المفيدة والموثوقة، وتقدّم إرشادها المعروف بـ E-E-A-T: الخبرة،
+                والتخصص، والسلطة، والثقة — وتوضح أن <strong>الثقة أهم هذه العناصر</strong> <Cite id={1} />.
+                ولهذا يختلف وصف مرطب كتبته صيدلية تعرف تركيبها عن وصف كتبه من لم يرَ المنتج.
+              </p>
+
+              <h3 className={h3Class}>ميزات البحث التوليدية</h3>
+              <p>
+                تُصرّح Google بأن أفضل ممارسات SEO ما زالت ذات صلة بميزات البحث المولّدة، لأنها مبنية على
+                أنظمة الترتيب والجودة نفسها <Cite id={4} />. أي أنه لا يوجد «تحسين للذكاء الاصطناعي» بديل عن
+                وصف دقيق ومكتمل.
+              </p>
+
+              <h3 className={h3Class}>بيانات المنتج المنظمة</h3>
+              <p>
+                عند إضافة البيانات المنظمة يمكن أن يظهر السعر والتوفر والتقييم والشحن في النتائج، وللصفحات
+                القابلة للشراء نوع «قوائم التجار» (Merchant listings) يتضمن تفاصيل إضافية مثل المقاسات وسياسة
+                الاسترجاع <Cite id={5} />.
+              </p>
+            </section>
+
+            <section id="template" className="scroll-mt-8">
+              <h2 className={h2Class}>05 — قالب الوصف في سبعة أسطر</h2>
+              <p>استخدم هذا الترتيب في كل منتج، وعدّل الطول بحسب تعقيد المنتج لا بحسب الصفحة:</p>
+              <List ordered className="mt-3">
+                <li>
+                  <strong>سطر الفائدة:</strong> ماذا يغيّر المنتج في يوم العميل؟ جملة واحدة تبدأ بالنتيجة لا
+                  بالاسم.
+                </li>
+                <li>
+                  <strong>ثلاثة إلى خمسة مواصفات مؤكدة:</strong> المادة، المقاس، الوزن، الطاقة، عدد القطع — ما
+                  هو مكتوب في بيانات المنتج عندك.
+                </li>
+                <li>
+                  <strong>حالة الاستخدام:</strong> متى ولمن؟ حالة واحدة واقعية أفضل من قائمة احتمالات.
+                </li>
+                <li>
+                  <strong>ما يجعله مختلفًا:</strong> فرق واحد قابل للإثبات، لا قائمة مزايا عامة.
+                </li>
+                <li>
+                  <strong>ما يشمله الطلب:</strong> العدد، الملحقات، الضمان، التعليمات.
+                </li>
+                <li>
+                  <strong>الشحن والاستبدال:</strong> مختصر وواضح، أو رابط مباشر للسياسة.
+                </li>
+                <li>
+                  <strong>دعوة واحدة إلى إجراء:</strong> «أضفه إلى السلة»، أو «اسألنا عن المقاس المناسب».
+                </li>
+              </List>
+              <div className="mt-4 rounded-xl border-s-4 border-accent bg-card-light p-4 dark:bg-card-dark">
+                <p className="text-sm font-bold text-ink-light dark:text-ink-dark">ما لا يدخل القالب</p>
+                <p className="mt-1 text-sm leading-7">
+                  «الأفضل في المملكة» بلا دليل، و«جودة عالية» بلا معيار، وتكرار اسم المنتج في كل سطر — هذه
+                  الثلاثة لا تُقنع عميلًا ولا تساعد محرك بحث.
+                </p>
+              </div>
+            </section>
+
+            <section id="beforeafter" className="scroll-mt-8">
+              <h2 className={h2Class}>06 — قبل وبعد: مثالان</h2>
+
+              <h3 className={h3Class}>منتج بسيط</h3>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="rounded-2xl border border-accent/15 bg-card-light p-5 dark:bg-card-dark">
+                  <p className="mb-2 text-xs font-bold text-ink-light/60 dark:text-ink-dark/60">قبل</p>
+                  <p className="text-sm leading-7">
+                    شمعة معطرة فاخرة، جودة عالية ورائحة رائعة، مناسبة لكل المناسبات. اطلبها الآن!
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-accent/40 bg-accent/5 p-5">
+                  <p className="mb-2 text-xs font-bold text-accent">بعد</p>
+                  <p className="text-sm leading-7">
+                    شمعة معطرة برائحة الفانيلا والعود، مصنوعة من شمع الصويا في وعاء زجاجي بوزن [الوزن] جرام.
+                    مدة احتراق تقريبية [المدة] ساعة. مناسبة لغرفة الجلوس أو كهدية بسيطة، وتصل في علبة هدايا.
+                    تُشحن خلال [مدة الشحن]، والاستبدال متاح خلال [عدد] أيام إذا وصلت متضررة.
+                  </p>
+                </div>
+              </div>
+              <p className="mt-3">
+                المشكلة في «قبل» ليست الكلمات، بل أن الوصف لا يجيب عن سؤال واحد: أي رائحة؟ كم ساعة؟ ما
+                الحجم؟ وماذا يشمل الطلب؟ في «بعد» أُضيفت الرائحة والخامة والوزن والمدة والاستخدام وما يشمله
+                الطلب وسياسة الاستبدال — معلومات يبحث عنها المشتري، ولا واحدة منها مبالغة.
+              </p>
+
+              <h3 className={h3Class}>منتج تقني</h3>
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="rounded-2xl border border-accent/15 bg-card-light p-5 dark:bg-card-dark">
+                  <p className="mb-2 text-xs font-bold text-ink-light/60 dark:text-ink-dark/60">قبل</p>
+                  <p className="text-sm leading-7">
+                    مكواة شعر احترافية بأحدث التقنيات، نتائج مثالية في دقائق. الأكثر مبيعًا.
+                  </p>
+                </div>
+                <div className="rounded-2xl border border-accent/40 bg-accent/5 p-5">
+                  <p className="mb-2 text-xs font-bold text-accent">بعد</p>
+                  <p className="text-sm leading-7">
+                    مكواة شعر بحرارة قابلة للضبط من [الحد الأدنى] إلى [الحد الأقصى] درجة، وألواح سيراميك
+                    بمقاس [المقاس]، وسلك بطول [الطول] متر. تناسب الشعر المتوسط إلى الطويل والاستخدام المنزلي
+                    مرة إلى مرتين أسبوعيًا. تُسخّن خلال [المدة] ثانية، وتُغلق للتخزين. تشمل الدليل وسلك
+                    الطاقة، ويغطيها ضمان [المدة].
+                  </p>
+                </div>
+              </div>
+              <p className="mt-3">
+                ما تغيّر: حرارة محددة، ومادة اللوح، وحالة الاستخدام، وما يشمله الصندوق، والضمان. والعميل
+                الذي يبحث «مكواة بحرارة قابلة للضبط» يجد جوابه في الصفحة لا في سؤال على واتساب. الأقواس في
+                المثالين ليست حشوًا: كل رقم فيها يجب أن يأتي من بيانات منتجك، وإلا صار وصفًا لا يملكه أحد.
+              </p>
+            </section>
+
+            <section id="keywords" className="scroll-mt-8">
+              <h2 className={h2Class}>07 — الكلمات المفتاحية ومواضعها</h2>
+              <p>القاعدة: كلمة أساسية واحدة لكل منتج، ومشتقاتها موزّعة في المواضع الطبيعية لا في كل سطر.</p>
+
+              <div className="my-5 overflow-x-auto rounded-2xl border border-accent/15">
+                <table className="w-full min-w-[560px] border-collapse text-sm leading-7">
+                  <caption className="px-4 pt-4 text-start text-xs font-semibold text-ink-light/60 dark:text-ink-dark/60">
+                    مواضع الكلمة الأساسية ومشتقاتها في صفحة المنتج.
+                  </caption>
+                  <thead>
+                    <tr className="bg-accent/5">
+                      <th scope="col" className="px-4 py-3 text-start font-bold text-ink-light dark:text-ink-dark">الموضع</th>
+                      <th scope="col" className="px-4 py-3 text-start font-bold text-ink-light dark:text-ink-dark">ما يُكتب فيه</th>
+                      <th scope="col" className="px-4 py-3 text-start font-bold text-ink-light dark:text-ink-dark">مثال</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-t border-accent/10">
+                      <td className="px-4 py-3 align-top font-semibold">اسم المنتج</td>
+                      <td className="px-4 py-3 align-top">النوع + الصفة المميزة</td>
+                      <td className="px-4 py-3 align-top">مكواة شعر سيراميك بحرارة قابلة للضبط</td>
+                    </tr>
+                    <tr className="border-t border-accent/10">
+                      <td className="px-4 py-3 align-top font-semibold">الوصف المختصر</td>
+                      <td className="px-4 py-3 align-top">الفائدة الأساسية</td>
+                      <td className="px-4 py-3 align-top">مكواة تناسب الاستخدام المنزلي وتُغلق للتخزين</td>
+                    </tr>
+                    <tr className="border-t border-accent/10">
+                      <td className="px-4 py-3 align-top font-semibold">الوصف التفصيلي</td>
+                      <td className="px-4 py-3 align-top">المشتقات والأسئلة</td>
+                      <td className="px-4 py-3 align-top">لوح سيراميك، حرارة قابلة للضبط، مكواة شعر للسفر</td>
+                    </tr>
+                    <tr className="border-t border-accent/10">
+                      <td className="px-4 py-3 align-top font-semibold">عنوان صفحة المنتج</td>
+                      <td className="px-4 py-3 align-top">الكلمة الأساسية + الفائدة</td>
+                      <td className="px-4 py-3 align-top">مكواة شعر سيراميك بحرارة قابلة للضبط</td>
+                    </tr>
+                    <tr className="border-t border-accent/10">
+                      <td className="px-4 py-3 align-top font-semibold">وصف صفحة المنتج</td>
+                      <td className="px-4 py-3 align-top">سبب النقر</td>
+                      <td className="px-4 py-3 align-top">سيراميك بحرارة قابلة للضبط، وتُغلق للتخزين، بضمان [المدة]</td>
+                    </tr>
+                    <tr className="border-t border-accent/10">
+                      <td className="px-4 py-3 align-top font-semibold">النص البديل</td>
+                      <td className="px-4 py-3 align-top">وصف الصورة الحقيقي</td>
+                      <td className="px-4 py-3 align-top">مكواة شعر سيراميك بيضاء على طاولة خشبية</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p>
+                <strong>كيف تعرف الكلمات التي يبحث عنها عميلك فعلًا؟</strong> مركز مساعدة زد يذكر أدوات
+                صريحة لهذا: Google Keyword Planner وGoogle Trends وUbersuggest وSemrush <Cite id={7} />.
+                والأدق من كل ذلك بيانات متجرك: تقرير البحث الداخلي، ورسائل العملاء، واستعلامات Search Console
+                — هذه تكشف الكلمات التي يكتبها عميلك ولا تكتبها أنت.
+              </p>
+              <div className="mt-4 rounded-xl border-s-4 border-accent bg-card-light p-4 dark:bg-card-dark">
+                <p className="text-sm font-bold text-ink-light dark:text-ink-dark">تنبيه</p>
+                <p className="mt-1 text-sm leading-7">
+                  لا تعتمد على رقم حجم بحث تنشره مقالة بلا أداة. الأرقام الحقيقية تأتي من الأدوات أعلاه أو من
+                  بيانات حسابك، وأي رقم غير مسند هو تخمين.
+                </p>
+              </div>
+            </section>
+
+            <section id="mistakes" className="scroll-mt-8">
+              <h2 className={h2Class}>08 — سبعة أخطاء وخطر كل واحد</h2>
+              <List ordered>
+                <li>
+                  <strong>لصق الوصف نفسه في عشرين منتجًا:</strong> يخلق صفحات متشابهة لا تخدم أي سؤال بعينه،
+                  ويُفقد الثقة في المتجر.
+                </li>
+                <li>
+                  <strong>حشو الكلمات المفتاحية:</strong> Google تنصح بتجنّبه صراحة في العناوين، وهو في الوصف
+                  أسوأ لأنه يُقرأ مرة واحدة ولا يُشترى.
+                </li>
+                <li>
+                  <strong>وصف بلا مواصفات:</strong> «جودة عالية» ليست معلومة؛ العميل يقارن بالأرقام.
+                </li>
+                <li>
+                  <strong>وعود صحية أو نتائج مضمونة:</strong> تُعرّض المتجر للمساءلة، وتسقط عند أول اعتراض.
+                </li>
+                <li>
+                  <strong>نسخ وصف المورّد:</strong> قد يحمل تفاصيل لا تنطبق على مخزونك: مقاسات، ضمان، بلد
+                  منشأ.
+                </li>
+                <li>
+                  <strong>إهمال النص البديل للصور:</strong> مطلوب عمليًا في المنصتين، ومصدر ظهور في البحث
+                  يُهدر بتركه.
+                </li>
+                <li>
+                  <strong>وصف طويل بلا تنسيق:</strong> عميل الجوال يحتاج عناوين ونقاطًا، لا كتلة نصية واحدة.
+                </li>
+              </List>
+            </section>
+
+            <section id="checklist" className="scroll-mt-8">
+              <h2 className={h2Class}>09 — قائمة تحقق قبل النشر</h2>
+              <p>
+                اثنتا عشرة نقطة تُقرأ قبل ضغط «حفظ المنتج»، وتوفر أكثر من جولة مراجعة بعد النشر.
+              </p>
+              <ul className="mt-3 grid gap-2">
+                {[
+                  'الاسم يوصف المنتج، لا يطلق عليه وصفًا عامًا.',
+                  'الوصف المختصر في زد يحمل فكرة واحدة في حدود 250 حرفًا.',
+                  'الوصف التفصيلي فيه فائدة، ومواصفات، وما يشمله الطلب.',
+                  'كل رقم في الوصف موجود في بيانات المنتج.',
+                  'عنوان صفحة المنتج في حدود 70 حرفًا تقريبًا.',
+                  'وصف صفحة البحث مكتوب لنفسه، لا منسوخ من الوصف التفصيلي.',
+                  'الرابط (Slug) واضح ويحمل الكلمة المفتاحية.',
+                  'النص البديل مكتوب لصور المنتج.',
+                  'الشحن والاستبدال مذكوران أو مربوطان.',
+                  'دعوة واحدة إلى إجراء في آخر الوصف.',
+                  'قراءة الوصف على الجوال قبل النشر.',
+                  'لا وعود مضمونة ولا مزايا غير مثبتة.',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3 border-b border-accent/10 pb-2 text-sm leading-7">
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 inline-block h-4 w-4 flex-none rounded border-2 border-accent/35"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
               </ul>
+            </section>
+
+            <section id="measure" className="scroll-mt-8">
+              <h2 className={h2Class}>10 — القياس ومتى يظهر الأثر</h2>
+              <p>
+                مركز مساعدة زد يوضح أن محركات البحث تحتاج وقتًا لزيارة المتجر وتحديث النتائج، وأن أثر منتج
+                جديد أو عنوان أو وصف معدّل <strong>لا يظهر عادة قبل ثلاثة أشهر على الأقل</strong>{' '}
+                <Cite id={7} />. لذلك من الخطأ تغيير الوصف كل أسبوع بناءً على انطباع.
+              </p>
+              <p className="mt-3">ما يُقاس فعليًا:</p>
+              <List ordered className="mt-2">
+                <li>
+                  <strong>معدل التحويل من صفحة المنتج:</strong> الطلبات مقسومة على زيارات الصفحة.
+                </li>
+                <li>
+                  <strong>الأسئلة المتكررة على واتساب ورسائل المتجر:</strong> كل سؤال يتكرر مرتين مكانه
+                  الوصف.
+                </li>
+                <li>
+                  <strong>نسبة الإرجاع وأسبابها:</strong> أعلى مؤشر على وصف غير دقيق.
+                </li>
+                <li>
+                  <strong>ظهور الصفحة في Search Console:</strong> لاستعلامات المنتج ونسبة النقر.
+                </li>
+                <li>
+                  <strong>عمق التمرير على الجوال:</strong> إن كانت لديك أداة قياس، لمعرفة أين يتوقف القارئ.
+                </li>
+              </List>
+              <p className="mt-3">
+                الترتيب الصحيح للعمل: ابدأ بالمنتجات العشرة الأعلى مبيعًا، ثم الأكثر أسئلة، ثم الباقي. إعادة
+                كتابة عشر صفحات بدقة أفضل من مئة صفحة منسوخة.
+              </p>
+            </section>
+
+            <section id="faq" className="scroll-mt-8">
+              <h2 className={h2Class}>11 — أسئلة شائعة</h2>
+              <div className="grid gap-4">
+                {BLOG_ARTICLE_FAQS.map((faq) => (
+                  <div key={faq.q} className="rounded-2xl border border-accent/15 bg-card-light p-5 dark:bg-card-dark">
+                    <h3 className="mb-2 font-bold text-ink-light dark:text-ink-dark">{faq.q}</h3>
+                    <p className="text-sm leading-7">{faq.a}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section id="references" aria-labelledby="references-heading" className="scroll-mt-8 border-t border-accent/15 pt-6">
+              <h2 id="references-heading" className={h2Class}>12 — المراجع</h2>
+              <p className="text-sm">
+                تحقّقتُ من جميع الروابط وقرأت محتواها (تاريخ الوصول: 10 ديسمبر 2026).
+              </p>
+              <List ordered className="mt-3 text-sm leading-7">
+                <li>
+                  <strong>Google Search Central</strong> — Creating helpful, reliable, people-first content. تدعم:
+                  أولوية المحتوى للناس، وE-E-A-T، وأن الثقة أهم عناصرها.{' '}
+                  <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" target="_blank" rel="noreferrer" className={linkClass}>
+                    developers.google.com
+                  </a>
+                </li>
+                <li>
+                  <strong>Google Search Central</strong> — Influencing your title links in search results. تدعم:
+                  العناوين الوصفية الموجزة، وتجنّب الحشو، واقتطاع العنوان في النتائج.{' '}
+                  <a href="https://developers.google.com/search/docs/appearance/title-link" target="_blank" rel="noreferrer" className={linkClass}>
+                    developers.google.com
+                  </a>
+                </li>
+                <li>
+                  <strong>Google Search Central</strong> — Control your snippets in search results. تدعم: بناء
+                  المقتطف من محتوى الصفحة، واستخدام وصف الصفحة بديلًا، ولا حد لطوله مع اقتطاع المعروض.{' '}
+                  <a href="https://developers.google.com/search/docs/appearance/snippet" target="_blank" rel="noreferrer" className={linkClass}>
+                    developers.google.com
+                  </a>
+                </li>
+                <li>
+                  <strong>Google Search Central</strong> — Optimizing your website for generative AI features on
+                  Google Search. تدعم: بقاء ممارسات SEO ذات صلة بميزات البحث التوليدية.{' '}
+                  <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noreferrer" className={linkClass}>
+                    developers.google.com
+                  </a>
+                </li>
+                <li>
+                  <strong>Google Search Central</strong> — Introduction to Product structured data. تدعم: إمكانية
+                  ظهور السعر والتوفر والتقييم والشحن، والفرق بين Product snippets وMerchant listings.{' '}
+                  <a href="https://developers.google.com/search/docs/appearance/structured-data/product" target="_blank" rel="noreferrer" className={linkClass}>
+                    developers.google.com
+                  </a>
+                </li>
+                <li>
+                  <strong>مركز مساعدة سلة</strong> — تحسين ظهور متجرك على محركات البحث SEO (آخر تحديث 18 أغسطس
+                  2026). تدعم: مكان حقول SEO لصفحة المنتج، وحقل النص البديل للصور، وإرسال خريطة الموقع.{' '}
+                  <a href="https://help.salla.sa/article/-%D8%AA%D8%AD%D8%B3%D9%8A%D9%86-%D8%B8%D9%87%D9%88%D8%B1-%D9%85%D8%AA%D8%AC%D8%B1%D9%83-%D8%B9%D9%84%D9%89-%D9%85%D8%AD%D8%B1%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D8%AD%D8%AB-seo/gmzx0xblr3ajerkciyoxke1e" target="_blank" rel="noreferrer" className={linkClass}>
+                    help.salla.sa
+                  </a>
+                </li>
+                <li>
+                  <strong>مركز مساعدة زد</strong> — تفاصيل المنتج (تحديث أكتوبر 2026). تدعم: الوصف المختصر 250
+                  حرفًا لكل لغة، والوصف التفصيلي بلا حد، وعنوان الصفحة حتى 256 حرفًا (والأنسب 70)، ووصف الصفحة
+                  160 حرفًا، والرابط بعد <code className="rounded bg-black/5 px-1 dark:bg-white/10">products/</code>،
+                  وأدوات الكلمات المفتاحية، وأن الأثر لا يظهر عادة قبل ثلاثة أشهر.{' '}
+                  <a href="https://help.zid.sa/ar/products/product-details" target="_blank" rel="noreferrer" className={linkClass}>
+                    help.zid.sa
+                  </a>
+                </li>
+              </List>
+
+              <div className="mt-7 grid gap-4 rounded-2xl border border-accent/20 bg-card-light p-5 dark:bg-card-dark sm:grid-cols-[auto_minmax(0,1fr)]">
+                <span aria-hidden="true" className="grid h-14 w-14 place-items-center rounded-full bg-accent text-xl font-black text-white">
+                  س
+                </span>
+                <div>
+                  <p className="font-bold text-ink-light dark:text-ink-dark">سمية الحاصبي</p>
+                  <p className="mt-1 text-sm leading-7">
+                    كاتبة محتوى تسويقي وإعلاني بخبرة تتجاوز أربع سنوات في السوق الخليجي: محتوى المتاجر
+                    الإلكترونية ووصف المنتجات (SEO / GEO / AEO)، وإدارة حسابات التواصل الاجتماعي، وسكربتات
+                    الفيديو الإعلاني والـ UGC.
+                  </p>
+                  <p className="mt-2 text-sm">
+                    <a href="https://wa.me/967785759951" target="_blank" rel="noreferrer" className={linkClass}>واتساب</a>
+                    {' · '}
+                    <a href="https://www.linkedin.com/in/sumaiaalhasbi/" target="_blank" rel="noreferrer" className={linkClass}>لينكدإن</a>
+                  </p>
+                </div>
+              </div>
             </section>
 
             <div className="flex flex-wrap gap-3 border-t border-accent/15 pt-6">

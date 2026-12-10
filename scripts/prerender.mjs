@@ -39,6 +39,7 @@ try {
   const articleData = await vite.ssrLoadModule('/src/data/blogArticle.ts');
   const {
     BLOG_ARTICLE_DESCRIPTION: articleDescription,
+    BLOG_ARTICLE_FAQS: articleFaqs,
     BLOG_ARTICLE_IMAGE,
     BLOG_ARTICLE_META_TITLE: articleMetaTitle,
     BLOG_ARTICLE_PATH: articlePath,
@@ -108,6 +109,15 @@ try {
         author: { '@type': 'Person', name: 'سمية الحاصبي', url: `${siteOrigin}/` },
         publisher: { '@type': 'Person', name: 'سمية الحاصبي', url: `${siteOrigin}/` },
         isPartOf: { '@type': 'WebSite', '@id': `${siteOrigin}/#website`, name: 'سمية الحاصبي', url: `${siteOrigin}/` },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${articleUrl}#faq`,
+        mainEntity: articleFaqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.q,
+          acceptedAnswer: { '@type': 'Answer', text: faq.a },
+        })),
       },
       {
         '@type': 'BreadcrumbList',

@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/blog/marketing-content-saudi",
+      "destination": "/blog/product-description-guide/",
+      "permanent": true
+    }
+  ]
+}
