@@ -182,13 +182,17 @@ export default function Services() {
                   ))}
                 </ul>
                 {PILLAR_LINKS[i] && (
-                  <a
-                    href={PILLAR_LINKS[i].href}
-                    className="relative mt-4 inline-flex items-center gap-1.5 text-[13px] font-bold text-accent transition hover:gap-2.5"
-                  >
-                    {lang === 'ar' ? PILLAR_LINKS[i].ar : PILLAR_LINKS[i].en}
-                    <ArrowLeft className="h-3.5 w-3.5" />
-                  </a>
+                  <>
+                    <a
+                      href={PILLAR_LINKS[i].href}
+                      aria-label={lang === 'ar' ? PILLAR_LINKS[i].ar : PILLAR_LINKS[i].en}
+                      className="absolute inset-0 z-10"
+                    />
+                    <span className="relative mt-4 inline-flex items-center gap-1.5 text-[13px] font-bold text-accent transition group-hover:gap-2.5">
+                      {lang === 'ar' ? PILLAR_LINKS[i].ar : PILLAR_LINKS[i].en}
+                      <ArrowLeft className="h-3.5 w-3.5" />
+                    </span>
+                  </>
                 )}
               </div>
             </div>
