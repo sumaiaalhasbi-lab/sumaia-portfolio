@@ -49,6 +49,9 @@ try {
   const articleUrl = `${siteOrigin}${articlePath}`;
   const articleImage = `${siteOrigin}${BLOG_ARTICLE_IMAGE}`;
 
+  const { AppProvider } = await vite.ssrLoadModule('/src/context/AppContext.tsx');
+  const { SERVICES, servicePath } = await vite.ssrLoadModule('/src/data/services.ts');
+  const { default: ServicePage } = await vite.ssrLoadModule('/src/components/ServicePage.tsx');
   const { default: App } = await vite.ssrLoadModule('/src/App.tsx');
   const { default: BlogArticle } = await vite.ssrLoadModule('/src/components/BlogArticle.tsx');
   const homeHtml = renderToString(React.createElement(App));
@@ -135,7 +138,69 @@ try {
   const articleOutputPath = path.join(outputRoot, articlePath.slice(1), 'index.html');
   await mkdir(path.dirname(articleOutputPath), { recursive: true });
   await writeFile(articleOutputPath, articleDocument);
-  console.log(`Prerendered homepage (${homeHtml.length} characters) and article (${articleHtml.length} characters)`);
+  for (const service of SERVICES) {
+    const pathname = servicePath(service.slug);
+    const url = `${siteOrigin}${pathname}`;
+    const serviceHtml = renderToString(
+      React.createElement(AppProvider, null, React.createElement(ServicePage, { service })),
+    );
+    let doc = template.replace(emptyRoot, `<div id="root">${serviceHtml}</div>`);
+    doc = doc.replace(/<title>[^<]*<\/title>/i, `<title>${escapeAttribute(service.metaTitle)}</title>`);
+    doc = setMeta(doc, 'description', service.description);
+    doc = setMeta(doc, 'author', 'سمية الحاصبي — Sumaia Al-Hasbi');
+    doc = setMeta(doc, 'robots', 'index, follow, max-image-preview:large');
+    doc = setMeta(doc, 'og:type', 'website', 'property');
+    doc = setMeta(doc, 'og:locale', 'ar_SA', 'property');
+    doc = setMeta(doc, 'og:site_name', 'سمية الحاصبي', 'property');
+    doc = setMeta(doc, 'og:url', url, 'property');
+    doc = setMeta(doc, 'og:title', service.metaTitle, 'property');
+    doc = setMeta(doc, 'og:description', service.description, 'property');
+    doc = setMeta(doc, 'twitter:card', 'summary_large_image');
+    doc = setMeta(doc, 'twitter:title', service.metaTitle);
+    doc = setMeta(doc, 'twitter:description', service.description);
+    doc = setCanonical(doc, url);
+
+    const serviceSchema = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Service',
+          '@id': `${url}#service`,
+          name: service.h1,
+          description: service.description,
+          serviceType: service.h1,
+          areaServed: ['SA', 'AE', 'QA', 'KW', 'OM', 'BH'],
+          availableLanguage: ['ar', 'en'],
+          provider: { '@type': 'Person', name: 'سمية الحاصبي', url: `${siteOrigin}/` },
+          url,
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${url}#faq`,
+          mainEntity: service.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.q,
+            acceptedAnswer: { '@type': 'Answer', text: faq.a },
+          })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: `${siteOrigin}/` },
+            { '@type': 'ListItem', position: 2, name: service.h1, item: url },
+          ],
+        },
+      ],
+    };
+    const serviceLd = JSON.stringify(serviceSchema).replaceAll('<', '\\u003c');
+    doc = doc.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, `<script type="application/ld+json">${serviceLd}</script>`);
+
+    const outPath = path.join(outputRoot, pathname.slice(1), 'index.html');
+    await mkdir(path.dirname(outPath), { recursive: true });
+    await writeFile(outPath, doc);
+  }
+
+  console.log(`Prerendered homepage (${homeHtml.length} characters), article (${articleHtml.length} characters) and ${SERVICES.length} service pages`);
 } finally {
   await vite.close();
 }

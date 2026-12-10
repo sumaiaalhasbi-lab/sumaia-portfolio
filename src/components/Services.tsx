@@ -55,6 +55,11 @@ const PILLARS = [
   },
 ];
 
+const PILLAR_LINKS: Record<number, { href: string; ar: string; en: string }> = {
+  1: { href: '/services/product-descriptions/', ar: 'تفاصيل محتوى المتاجر', en: 'Store content details' },
+  2: { href: '/services/social-media-management/', ar: 'تفاصيل إدارة الحسابات', en: 'Social media details' },
+};
+
 const PLATFORMS: {
   key: PlatformKey;
   Icon: typeof InstagramIcon;
@@ -176,6 +181,15 @@ export default function Services() {
                     </li>
                   ))}
                 </ul>
+                {PILLAR_LINKS[i] && (
+                  <a
+                    href={PILLAR_LINKS[i].href}
+                    className="relative mt-4 inline-flex items-center gap-1.5 text-[13px] font-bold text-accent transition hover:gap-2.5"
+                  >
+                    {lang === 'ar' ? PILLAR_LINKS[i].ar : PILLAR_LINKS[i].en}
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                  </a>
+                )}
               </div>
             </div>
           );

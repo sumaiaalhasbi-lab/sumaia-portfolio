@@ -84,6 +84,40 @@ const REELS = [
   { code: 'DebbA_0tDv7', views: '357' },
 ];
 
+
+function LazyEmbed({ src, title }: { src: string; title: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || visible) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '1200px' },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [visible]);
+
+  return (
+    <div ref={ref} className="h-full w-full">
+      {visible ? (
+        <iframe src={src} title={title} loading="lazy" className="h-full w-full border-0" allowFullScreen />
+      ) : null}
+    </div>
+  );
+}
+
 const YT_AI_VIDEOS = [
   'XcN-4sjAxk0',
   'uodwo7fDVKg',
@@ -259,7 +293,7 @@ export default function Portfolio() {
               {[...REELS, ...REELS].map((item, idx) => (
                 <div key={item.code + '-' + idx} className="flex w-[275px] shrink-0 flex-col overflow-hidden rounded-2xl border border-accent/30 bg-white shadow-xl">
                   <div className="h-[515px] w-full overflow-hidden">
-                    <iframe src={instaUrl(item.code)} title={'Reel ' + (idx + 1)} loading="lazy" className="h-full w-full border-0" allowFullScreen />
+                    <LazyEmbed src={instaUrl(item.code)} title={'Reel ' + (idx + 1)} />
                   </div>
                   <div className="flex items-center gap-1.5 bg-[#121215] px-3.5 py-2 text-xs font-bold text-white">
                     <Eye className="h-4 w-4 text-white/90" />
@@ -286,11 +320,12 @@ export default function Portfolio() {
                       <img
                         src={ytThumbUrl(ytId)}
                         alt={label}
-                        loading={idx < 5 ? 'eager' : 'lazy'}
+                        loading={idx < 2 ? 'eager' : 'lazy'}
                         onError={(e) => {
                           const img = e.currentTarget as HTMLImageElement;
                           if (!img.src.includes('hqdefault')) img.src = ytFallbackThumb(ytId);
                         }}
+                        decoding="async"
                         className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
@@ -329,11 +364,12 @@ export default function Portfolio() {
                       <img
                         src={ytThumbUrl(ytId)}
                         alt={label}
-                        loading={idx < 5 ? 'eager' : 'lazy'}
+                        loading={idx < 2 ? 'eager' : 'lazy'}
                         onError={(e) => {
                           const img = e.currentTarget as HTMLImageElement;
                           if (!img.src.includes('hqdefault')) img.src = ytFallbackThumb(ytId);
                         }}
+                        decoding="async"
                         className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />

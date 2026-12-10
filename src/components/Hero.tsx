@@ -8,19 +8,17 @@ const PROFILE_PHOTO = '/images/sumaia-cutout.webp';
 const MY_LINKEDIN = ['https:/', 'www.linkedin.com', 'in', 'sumaiaalhasbi', ''].join('/');
 
 const TYPING_WORDS_AR = [
-  'لإدارة المحتوى التسويقي',
-  'لإدارة حسابات التواصل الاجتماعي',
-  'لرفع ووصف منتجات المتاجر الإلكترونية',
-  'لإنتاج فيديوهات الذكاء الاصطناعي',
-  'لصياغة محتوى الحملات الإبداعية',
+  'إدارة حسابات التواصل الاجتماعي',
+  'ووصف منتجات المتاجر الإلكترونية',
+  'وفيديوهات الذكاء الاصطناعي و UGC',
+  'وخطط المحتوى والإعلانات',
 ];
 
 const TYPING_WORDS_EN = [
-  'to manage your marketing content',
-  'to manage your social media accounts',
-  'to write & upload e-commerce products',
-  'to produce AI advertising videos',
-  'to craft creative campaign copy',
+  'social media management',
+  'e-commerce product descriptions',
+  'AI & UGC advertising videos',
+  'content plans & ad copy',
 ];
 
 export default function Hero() {
@@ -88,7 +86,7 @@ export default function Hero() {
 
           <h1 className="text-[24px] font-bold leading-[1.45] tracking-tight sm:text-[32px] sm:leading-[1.4]">
             <span className="block text-ink-light dark:text-white">
-              {t('شريكك الإبداعي في عالم التسويق', 'Your creative partner in marketing')}
+              {t('كتابة محتوى تسويقي لمتاجر السعودية والخليج', 'Marketing content for stores in Saudi & the Gulf')}
             </span>
             <span className="mt-2 block min-h-[1.6em]" style={{ color: '#f47b20' }}>
               {displayedText}

@@ -9,10 +9,25 @@ import Blog from '@/components/Blog';
 import BlogArticle from '@/components/BlogArticle';
 import { Process, FAQ, FooterCTA } from '@/components/Process';
 import { BLOG_ARTICLE_PATH } from '@/data/blogArticle';
+import ServicePage from '@/components/ServicePage';
+import { SERVICES, SERVICE_PATH_PREFIX } from '@/data/services';
 
 function App() {
   const pathname = typeof window === 'undefined' ? '/' : window.location.pathname.replace(/\/$/, '') || '/';
   const articlePath = BLOG_ARTICLE_PATH.replace(/\/$/, '');
+
+  const service = SERVICES.find((item) => `${SERVICE_PATH_PREFIX}${item.slug}` === pathname);
+
+  if (service) {
+    return (
+      <AppProvider>
+        <div className="min-h-screen bg-bg-light text-ink-light dark:bg-bg-dark dark:text-ink-dark">
+          <ServicePage service={service} />
+          <Analytics />
+        </div>
+      </AppProvider>
+    );
+  }
 
   if (pathname === articlePath) {
     return (
